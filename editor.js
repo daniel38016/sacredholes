@@ -1,7 +1,7 @@
 // The edit panel at sacredholes.com/?edit. It only changes what you see, until you save the
 // result into settings.js on GitHub. A draft is kept in this browser so a refresh doesn't lose it.
 window.startEditor = () => {
-  const KEY = 'site-draft-2', published = JSON.stringify(window.SITE);
+  const KEY = 'site-draft-4', published = JSON.stringify(window.SITE);
   const SAVE = 'https://github.com/daniel38016/sacredholes/edit/main/settings.js';
   try { const d = JSON.parse(localStorage.getItem(KEY)); if (d) window.SITE = {...window.SITE, ...d}; } catch {}
   const css = document.createElement('style');
@@ -38,9 +38,9 @@ window.startEditor = () => {
       this.textContent = panel.classList.toggle('shut') ? 'Show panel' : 'Hide'; }});
     const redo = f => () => { f(); changed(); build(); };
     const colors = {background: 'Background', text: 'Text', quiet: 'Second headline line', ink: 'Labels and numbers', ink2: 'Hover and focus'};
-    const sliders = {agents: ['Cursors', 4, 120, 1], speed: ['Speed', .25, 4, .05], trails: ['Trails', 0, 1.25, .05], crest: ['3D crest spin', 0, 2, .05]};
+    const sliders = {agents: ['Cursors', 4, 120, 1], speed: ['Speed', .25, 4, .05], trails: ['Trails', 0, 1.25, .05], crest: ['DNA and drawings', 0, 2, .05]};
     // Every word on the front page: a field per text, a group per section, and add/move/remove for lists.
-    const title = key => typeof key === 'number' ? 'Text' : ({line1: 'Headline, first line', line2: 'Headline, second line', url: 'Link', link: 'Link text', image: 'Picture file'})[key] || key[0].toUpperCase() + key.slice(1);
+    const title = key => typeof key === 'number' ? 'Text' : ({line1: 'Headline, first line', line2: 'Headline, second line', url: 'Link', link: 'Link text', image: 'Picture file', alt: 'Picture description', credit: 'Picture credit', creditUrl: 'Picture credit link', button: 'Button text', buttonUrl: 'Button link, blank for none', figure: 'Drawing: dna, pulse or cell'})[key] || key[0].toUpperCase() + key.slice(1);
     const words = (obj, key) => {
       const v = obj[key];
       if (typeof v === 'string') return field(title(key), typed(obj, key, key === 'text' ? 'textarea' : 'input'));
