@@ -1,0 +1,69 @@
+// The edit panel at sacredholes.com/?edit. It only changes what you see, until you save the
+// result into settings.js on GitHub. A draft is kept in this browser so a refresh doesn't lose it.
+window.startEditor = () => {
+  const KEY = 'site-draft', published = JSON.stringify(window.SITE);
+  const SAVE = 'https://github.com/daniel38016/sacredholes/edit/main/settings.js';
+  try { const d = JSON.parse(localStorage.getItem(KEY)); if (d) window.SITE = d; } catch {}
+  const css = document.createElement('style');
+  css.textContent = `
+  #edit{position:fixed;z-index:5;top:1rem;right:1rem;bottom:1rem;width:min(22rem,calc(100vw - 2rem));overflow:auto;background:#f3f6f9;color:#14202c;border-radius:12px;padding:1rem 1.1rem;font-size:.9375rem;line-height:1.35;display:flex;flex-direction:column;gap:1.1rem;color-scheme:light}
+  #edit.shut{bottom:auto;width:auto;padding:.4rem .6rem}#edit.shut>:not(header){display:none}
+  #edit header{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+  #edit fieldset{border:0;padding:0;min-width:0;display:grid;gap:.5rem}#edit legend{font-weight:700;font-size:1.0625rem;margin-bottom:.4rem}
+  #edit label{display:grid;gap:.2rem}#edit .row{display:flex;justify-content:space-between;align-items:center;gap:.6rem}
+  #edit input,#edit textarea{font:inherit;color:inherit;accent-color:#14202c}
+  #edit input[type=text],#edit textarea{width:100%;padding:.45rem .55rem;border:1px solid #9aa8b5;border-radius:6px;background:#fff}
+  #edit input[type=range]{width:55%}#edit input[type=color]{width:3.5rem;height:1.9rem;padding:0;border:1px solid #9aa8b5;border-radius:6px}
+  #edit .link{display:grid;gap:.4rem;padding-bottom:.8rem;border-bottom:1px solid #cdd6de}
+  #edit button,#edit .save{font:inherit;font-weight:600;color:inherit;background:#dfe6ec;border:0;border-radius:6px;padding:.45rem .7rem;cursor:pointer;text-decoration:none;text-align:center}
+  #edit button:hover{background:#cbd6df}#edit .strong{background:#14202c;color:#fff}#edit .strong:hover{background:#2b3d4e}
+  #edit button:disabled{opacity:.4;cursor:default}
+  #edit :focus-visible{outline:3px solid #1b7fb5;outline-offset:2px}
+  @media(min-width:641px){body:has(#edit:not(.shut)) main{padding-right:25rem}}
+  @media(max-width:640px){#edit{top:auto;left:.5rem;right:.5rem;bottom:.5rem;width:auto;height:52svh}#edit.shut{left:auto;height:auto;bottom:.5rem}}`;
+  document.head.append(css);
+
+  const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+  const text = () => '// Everything on the front page. Change it here, or open sacredholes.com/?edit and use the panel.\nwindow.SITE = '
+    + JSON.stringify(window.SITE, null, 2) + ';\n';
+  const changed = () => { render(); try { localStorage.setItem(KEY, JSON.stringify(window.SITE)); } catch {} };
+  const field = (name, input) => el('label', {}, name, input);
+  const typed = (obj, key, tag = 'input') => el(tag, {...(tag === 'input' ? {type: 'text'} : {rows: 5}), value: obj[key], oninput() { obj[key] = this.value; changed(); }});
+  const panel = el('aside', {id: 'edit'}); panel.setAttribute('aria-label', 'Edit this page');
+
+  const build = () => {
+    const s = window.SITE, L = s.links;
+    const shut = el('button', {type: 'button', textContent: panel.classList.contains('shut') ? 'Show panel' : 'Hide', onclick() {
+      this.textContent = panel.classList.toggle('shut') ? 'Show panel' : 'Hide'; }});
+    const redo = f => () => { f(); changed(); build(); };
+    const colors = {background: 'Background', text: 'Text', ink: 'Ink, left side', ink2: 'Ink, right side', water: 'Water and mouse trail'};
+    const sliders = {current: 'Current', ink: 'Ink amount', swirl: 'Swirl', linger: 'How long ink lasts', touch: 'Mouse strength'};
+    const status = el('p'); status.setAttribute('role', 'status');
+    const code = el('textarea', {rows: 6, readOnly: true, hidden: true}); code.setAttribute('aria-label', 'Settings to copy');
+    panel.replaceChildren(
+      el('header', {}, el('strong', {textContent: 'Edit page'}), shut),
+      el('fieldset', {}, el('legend', {textContent: 'Words'}), field('Name', typed(s, 'name')), field('About', typed(s, 'about', 'textarea'))),
+      el('fieldset', {}, el('legend', {textContent: 'Buttons'}),
+        ...L.map((l, i) => el('div', {className: 'link'}, field('Label', typed(l, 'label')), field('Link', typed(l, 'url')),
+          el('div', {className: 'row'},
+            el('label', {style: 'display:flex;align-items:center;gap:.4rem'}, el('input', {type: 'checkbox', checked: l.main, onchange() { l.main = this.checked; changed(); }}), 'Filled'),
+            el('button', {type: 'button', textContent: 'Move up', disabled: !i, onclick: redo(() => L.splice(i - 1, 0, L.splice(i, 1)[0]))}),
+            el('button', {type: 'button', textContent: 'Remove', onclick: redo(() => L.splice(i, 1))})))),
+        el('button', {type: 'button', textContent: 'Add button', onclick: redo(() => L.push({label: 'New button', url: 'https://', main: false}))})),
+      el('fieldset', {}, el('legend', {textContent: 'Colors'}), ...Object.keys(colors).map(k =>
+        el('label', {className: 'row', style: 'display:flex'}, colors[k], el('input', {type: 'color', value: s.colors[k], oninput() { s.colors[k] = this.value; changed(); }})))),
+      el('fieldset', {}, el('legend', {textContent: 'Fluid'}), ...Object.keys(sliders).map(k =>
+        el('label', {className: 'row', style: 'display:flex'}, sliders[k], el('input', {type: 'range', min: 0, max: 3, step: .05, value: s.fluid[k], oninput() { s.fluid[k] = +this.value; changed(); }})))),
+      el('fieldset', {}, el('legend', {textContent: 'Save'}),
+        el('p', {textContent: 'Copy your settings, open settings.js on GitHub, replace everything in it, then choose Commit changes.'}),
+        el('button', {type: 'button', className: 'strong', textContent: 'Copy settings', async onclick() {
+          code.value = text(); code.hidden = false; code.select();
+          try { await navigator.clipboard.writeText(code.value); status.textContent = 'Copied.'; }
+          catch { status.textContent = 'Press Ctrl+C to copy the selected text.'; }
+        }}), code, status,
+        el('a', {className: 'save', href: SAVE, target: '_blank', rel: 'noopener', textContent: 'Open settings.js on GitHub'}),
+        el('button', {type: 'button', textContent: 'Undo all changes', onclick() {
+          window.SITE = JSON.parse(published); render(); try { localStorage.removeItem(KEY); } catch {} build(); }})));
+  };
+  build(); document.body.append(panel); render();
+};

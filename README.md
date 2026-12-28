@@ -1,5 +1,10 @@
 # sacredholes.com
 
-Splash page for Sacred Holes. Everything you'd edit is in `index.html`: the text is at the bottom, and the colors are at the top under `:root`. The background picture is `hero.jpg`.
+- `settings.js`: the front page's words, buttons, links, colors and fluid settings. Start here.
+- https://sacredholes.com/?edit: the same settings as a live panel. Copy the result into `settings.js`.
+- `index.html`: the front page's layout and styling.
+- `page.js`, `editor.js`: put the settings on the page, and run the edit panel.
+- `fluid.js`: the moving ink behind the front page.
+- `game/index.html`: page 2, at sacredholes.com/game/. The background picture is `hero.jpg`.
 
-Play the game: https://daniel38016.github.io/sacred-holes/
+The game itself lives in https://github.com/daniel38016/sacred-holes and is played at https://daniel38016.github.io/sacred-holes/

@@ -3,47 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sacred Holes, a browser game by Daniel Fekadu</title>
-<meta name="description" content="A 3D open-city driving game you can play in your browser.">
-<meta property="og:title" content="Sacred Holes, a browser game by Daniel Fekadu">
-<meta property="og:description" content="A 3D open-city driving game you can play in your browser.">
+<title>Daniel Fekadu</title>
+<meta name="description" content="Daniel Fekadu works on data center servers in Memphis and is making Sacred Holes, a 3D driving game for the browser.">
+<meta property="og:title" content="Daniel Fekadu">
+<meta property="og:description" content="Data center servers in Memphis, and Sacred Holes, a 3D driving game for the browser.">
 <meta property="og:image" content="https://sacredholes.com/hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c1622">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="merrow-sans.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Merrow Sans";src:url(merrow-sans.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--night:#0c1622;--paper:#fff6ea;--coral:#ff7a4d;--sand:#ffcf7a}
+@view-transition{navigation:auto}
+:root{--background:#0c1622;--text:#fff6ea;--ink:#ff7a4d;--ink2:#ffcf7a}
 *{box-sizing:border-box;margin:0}
-body{min-height:100svh;background:var(--night);color:var(--paper);font:500 1.125rem/1.5 "Merrow Sans",system-ui,sans-serif}
-.scene{position:fixed;top:0;left:0;width:100%;height:74svh;object-fit:cover;object-position:60% 100%}
-.shade{position:fixed;inset:0;background:linear-gradient(to top,var(--night) 27%,rgb(12 22 34/.72) 44%,rgb(12 22 34/0) 72%)}
-main{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:clamp(1.25rem,4.5vw,4.5rem)}
-h1{font-size:clamp(4rem,9.5vw,9rem);line-height:.9;font-weight:700;letter-spacing:-.03em}
-.road{display:flex;gap:.75rem;width:clamp(15rem,52vw,48rem);margin:1.1rem 0 1.4rem}
-.road i{height:5px;border-radius:3px;background:var(--coral);flex:5}
-.road i+i{background:var(--sand);flex:2}
-.lead{max-width:34rem;font-size:clamp(1.125rem,1.6vw,1.375rem)}
-.actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.75rem;margin:1.75rem 0 2rem}
-a{color:inherit;text-underline-offset:.25em}
-.play{background:var(--paper);color:var(--night);font-weight:700;font-size:1.25rem;text-decoration:none;padding:.85rem 1.75rem;border-radius:6px}
-.play:hover{background:var(--sand)}
-a:focus-visible{outline:3px solid var(--sand);outline-offset:4px}
-footer{font-size:.875rem;max-width:44rem;color:#c5cbd2}
+body{min-height:100svh;background:var(--background);color:var(--text);font:500 1.125rem/1.5 "Merrow Sans",system-ui,sans-serif}
+#fluid-canvas{position:fixed;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.2s}
+#fluid-canvas.on{opacity:1}
+main{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:3rem;padding:clamp(1.25rem,4.5vw,4.5rem)}
+h1{--letters:6;--lines:2;font-size:min(clamp(4rem,min(18vw,calc(68svh/var(--lines))),19rem),calc(140vw/var(--letters)));line-height:.86;font-weight:700;letter-spacing:-.04em;margin-left:-.05em}
+h1 span{display:block;width:max-content}
+.about{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:2rem 4rem}
+.about p{max-width:36rem;font-size:clamp(1.125rem,1.6vw,1.5rem);line-height:1.4;text-shadow:0 0 1.2em var(--background)}
+nav{display:flex;flex-wrap:wrap;gap:.9rem}
+nav a{color:inherit;font-weight:700;font-size:1.25rem;text-decoration:none;padding:.85rem 1.75rem;border-radius:99px;background:color-mix(in srgb,var(--text) 14%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--text) 45%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);will-change:transform}
+nav a.main{background:var(--text);color:var(--background)}
+a:focus-visible{outline:3px solid var(--ink2);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}#fluid-canvas{transition:none}}
 </style>
 </head>
 <body>
-<img class="scene" src="hero.jpg" alt="A red sports car parked outside a shop in the game's city">
-<div class="shade"></div>
+<canvas id="fluid-canvas" aria-hidden="true"></canvas>
 <main>
-  <h1>Sacred Holes</h1>
-  <div class="road" aria-hidden="true"><i></i><i></i></div>
-  <p class="lead">A 3D open-city driving game by Daniel Fekadu. It runs in your browser, with nothing to install.</p>
-  <p class="actions">
-    <a class="play" href="https://daniel38016.github.io/sacred-holes/">Play Sacred Holes</a>
-    <a href="https://github.com/daniel38016/sacred-holes">See the project on GitHub</a>
-  </p>
-  <footer>Best on a computer with a keyboard and mouse. An independent hobby project.</footer>
+  <h1></h1>
+  <div class="about">
+    <p></p>
+    <nav></nav>
+  </div>
 </main>
+<script src="settings.js"></script>
+<script src="page.js"></script>
+<script src="fluid.js"></script>
 </body>
 </html>
