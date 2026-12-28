@@ -6,7 +6,7 @@
   const BLUE = '#1f7bff', RED = '#ff2b2b';
   const COLORS = ['#22d3ff', '#3b82ff', '#a259ff', '#ff5fc4', '#ff4545', '#2fdc6e', '#ffd21f', '#ff8a1f'];
   const LETTERS = ['B', 'R', 'M', 'G', 'L'];
-  const DISMISSED = 'swarm-dismissed';
+  const DISMISSED = 'swarm-dismissed:' + location.pathname;
   const ARROW = new Path2D('M0 0L4.6 15.5L7.7 8.6L14.8 6.1Z');
   const PLUS = new Path2D('M-6.5 0H6.5M0-6.5V6.5');
   const BEAM = new Path2D('M-3.5-8Q0-8 0-5.5Q0-8 3.5-8M0-6V6M-3.5 8Q0 8 0 5.5Q0 8 3.5 8');

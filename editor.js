@@ -25,7 +25,7 @@ window.startEditor = () => {
   document.head.append(css);
 
   const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
-  const text = () => '// Everything on the front page, and the menu on every page. Change it here, or open sacredholes.com/?edit and use the panel.\nwindow.SITE = '
+  const text = () => '// Everything on the front page and page two, and the menu. Change it here, or open sacredholes.com/?edit and use the panel.\nwindow.SITE = '
     + JSON.stringify(window.SITE, null, 2) + ';\n';
   const changed = () => { render(); try { localStorage.setItem(KEY, JSON.stringify(window.SITE)); } catch {} };
   const field = (name, input) => el('label', {}, name, input);
@@ -34,15 +34,17 @@ window.startEditor = () => {
 
   const build = () => {
     const s = window.SITE, L = s.links, M = s.menu ||= [];
+    const copy = document.body.dataset.page === 'two' ? s.page2 : s.front;
     const shut = el('button', {type: 'button', textContent: panel.classList.contains('shut') ? 'Show panel' : 'Hide', onclick() {
       this.textContent = panel.classList.toggle('shut') ? 'Show panel' : 'Hide'; }});
     const redo = f => () => { f(); changed(); build(); };
     const colors = {background: 'Background', text: 'Text', quiet: 'Second headline line', ink: 'Labels and numbers', ink2: 'Hover and focus'};
     const sliders = {agents: ['Cursors', 4, 120, 1], speed: ['Speed', .25, 4, .05], trails: ['Trails', 0, 1.25, .05], crest: ['DNA and drawings', 0, 2, .05]};
     // Every word on the front page: a field per text, a group per section, and add/move/remove for lists.
-    const title = key => typeof key === 'number' ? 'Text' : ({line1: 'Headline, first line', line2: 'Headline, second line', url: 'Link', link: 'Link text', image: 'Picture file', alt: 'Picture description', credit: 'Picture credit', creditUrl: 'Picture credit link', button: 'Button text', buttonUrl: 'Button link, blank for none', figure: 'Drawing: dna, pulse or cell'})[key] || key[0].toUpperCase() + key.slice(1);
+    const title = key => typeof key === 'number' ? 'Text' : ({line1: 'Headline, first line', line2: 'Headline, second line', url: 'Link', link: 'Link text', image: 'Picture file', alt: 'Picture description', credit: 'Picture credit', creditUrl: 'Picture credit link', play: 'Play button text', playUrl: 'Play button link', paid: 'Paid link', button: 'Button text', buttonUrl: 'Button link, blank for none', figure: 'Drawing: dna, pulse or cell'})[key] || key[0].toUpperCase() + key.slice(1);
     const words = (obj, key) => {
       const v = obj[key];
+      if (typeof v === 'boolean') return el('label', {style: 'display:flex;align-items:center;gap:.4rem'}, el('input', {type: 'checkbox', checked: v, onchange() { obj[key] = this.checked; changed(); }}), title(key));
       if (typeof v === 'string') return field(title(key), typed(obj, key, key === 'text' ? 'textarea' : 'input'));
       if (!Array.isArray(v)) return el('details', {}, el('summary', {textContent: title(key)}), ...Object.keys(v).map(k => words(v, k)));
       return el('details', {}, el('summary', {textContent: title(key)}),
@@ -56,7 +58,7 @@ window.startEditor = () => {
     const code = el('textarea', {rows: 6, readOnly: true, hidden: true}); code.setAttribute('aria-label', 'Settings to copy');
     panel.replaceChildren(
       el('header', {}, el('strong', {textContent: 'Edit page'}), shut),
-      el('fieldset', {}, el('legend', {textContent: 'Words'}), field('Name', typed(s, 'name')), ...Object.keys(s.front).map(k => words(s.front, k))),
+      el('fieldset', {}, el('legend', {textContent: 'Words'}), field('Name', typed(s, 'name')), ...Object.keys(copy).map(k => words(copy, k))),
       el('fieldset', {}, el('legend', {textContent: 'Top menu, on every page'}),
         ...M.map((m, i) => el('div', {className: 'link'}, field('Label', typed(m, 'label')), field('Link', typed(m, 'url')),
           el('div', {className: 'row'},
