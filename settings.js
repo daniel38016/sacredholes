@@ -31,9 +31,9 @@ window.SITE = {
       "line2": "survive until dawn.",
       "text": "Every Tarnished picks a build. Every werewolf has one picked for them.",
       "items": [
-        { "title": "Claw and greatsword", "text": "Two-handed, unhurried, and very hard to argue with once the swing has started." },
-        { "title": "Moonlit sorcery", "text": "Cold light from the academy at Raya Lucaria, best cast from a sensible distance." },
-        { "title": "Flask and fur", "text": "Crimson for the wounds, cerulean for the spells, and a thick coat for everything else." }
+        { "figure": "pulse", "title": "Claw and greatsword", "text": "Two-handed, unhurried, and very hard to argue with once the swing has started." },
+        { "figure": "dna", "title": "Moonlit sorcery", "text": "Cold light from the academy at Raya Lucaria, best cast from a sensible distance." },
+        { "figure": "cell", "title": "Flask and fur", "text": "Crimson for the wounds, cerulean for the spells, and a thick coat for everything else." }
       ]
     },
     "hunts": {
@@ -46,19 +46,25 @@ window.SITE = {
           "kind": "Ally", "status": "Howling", "label": "Mistwood ruins", "title": "Blaidd",
           "text": "A half-wolf with a royal greatsword and a single loyalty. Snap your fingers under the ruins and he may come down to talk.",
           "tags": ["Greatsword", "Frost", "Loyal"],
-          "link": "Answer the howl", "url": "#contact", "image": "art/howl.svg"
+          "link": "Answer the howl", "url": "#contact", "image": "art/crystals.webp",
+          "alt": "Star-shaped crystals of a DNA repair protein in a drop of liquid, lit in rainbow colors",
+          "credit": "DNA repair protein crystals. Bernard O'Hara and Renos Savva, Wellcome Collection, CC BY 4.0, cropped", "creditUrl": "https://wellcomecollection.org/works/qnzdtcyy"
         },
         {
           "kind": "Curse", "status": "Full moon", "label": "Old forest folklore", "title": "Loup-Garou",
           "text": "By day, a neighbor. By night, the reason the village bars its doors. Weak to silver and fond of fog.",
           "tags": ["Claws", "Moonlight", "Silver"],
-          "link": "Bar the doors", "url": "#contact", "image": "art/forest.svg"
+          "link": "Bar the doors", "url": "#contact", "image": "art/blood-cells.webp",
+          "alt": "Red blood cells under an electron microscope",
+          "credit": "Red blood cells. David Gregory and Debbie Marshall, Wellcome Collection, CC BY 4.0, cropped", "creditUrl": "https://wellcomecollection.org/works/tray5aca"
         },
         {
           "kind": "Landmark", "status": "Burning", "label": "Leyndell, royal capital", "title": "The Erdtree",
           "text": "A golden tree you can see from everywhere and enter from almost nowhere. The way in is sealed with thorns.",
           "tags": ["Holy", "Golden", "Thorns"],
-          "link": "Touch grace", "url": "#contact", "image": "art/tree.svg"
+          "link": "Touch grace", "url": "#contact", "image": "art/vessels.webp",
+          "alt": "A golden blood vessel branching across the retina, with cell nuclei in blue",
+          "credit": "Blood vessels in the retina. Freya Mowat, Wellcome Collection, CC BY 4.0, cropped", "creditUrl": "https://wellcomecollection.org/works/gu65r7ue"
         }
       ]
     },

@@ -12,6 +12,17 @@
   const measured = list => { for (const e of list) e.dataset.measure = ''; return list; };
   const section = (id, fx, ...kids) => { const e = el('section', {id}, line(), ...kids); e.dataset.fx = fx; return e; };
   const head = (n, s) => el('div', {className: 'head'}, el('div', {}, eyebrow(n, s.eyebrow), heading('h2', s)), text('p', 'body', s.text));
+  // A small animated drawing, see figures.js.
+  const figure = name => {
+    if (!name) return [];
+    const c = el('canvas');
+    c.dataset.figure = name;
+    c.setAttribute('aria-hidden', 'true');
+    return [layer('image', 'div', {className: 'figure'}, c)];
+  };
+  const picture = x => el('figure', {},
+    layer('image', 'img', {src: x.image, alt: x.alt || '', width: 1440, height: 960}),
+    ...(x.credit ? [el('figcaption', {}, layer('drag', 'a', {href: x.creditUrl, textContent: x.credit}))] : []));
   const crest = el('canvas', {id: 'crest'});
   crest.setAttribute('aria-hidden', 'true');
 
@@ -30,7 +41,7 @@
       el('dl', {className: 'stats'}, line(), ...f.stats.map(x => el('div', {}, layer('drag', 'dt', {textContent: x.label}), layer('drag', 'dd', {textContent: x.value})))));
 
     const arts = section('arts', '', head(1, f.arts), el('div', {className: 'columns'},
-      ...f.arts.items.map(x => el('article', {}, line(), text('h3', '', x.title), text('p', 'body', x.text)))));
+      ...f.arts.items.map(x => el('article', {}, line(), ...figure(x.figure), text('h3', '', x.title), text('p', 'body', x.text)))));
 
     const hunts = section('hunts', 'margin ruler', head(2, f.hunts), ...f.hunts.items.map((x, i) =>
       el('article', {className: 'hunt'}, line(),
@@ -40,7 +51,7 @@
           text('h3', '', x.title), text('p', 'body', x.text),
           el('ul', {className: 'tags'}, ...measured(x.tags.map(t => layer('drag', 'li', {textContent: t})))),
           layer('drag', 'a', {className: 'go', href: x.url, textContent: x.link})),
-        layer('image', 'img', {src: x.image, alt: '', width: 960, height: 640}))));
+        picture(x))));
 
     const oath = section('oath', 'margin', eyebrow(3, f.oath.eyebrow), el('div', {className: 'oath'},
       el('div', {}, heading('h2', f.oath), text('p', 'body', f.oath.text)),
@@ -65,6 +76,7 @@
     page.replaceChildren(hero, arts, hunts, oath, contact, footer);
     renderMenu();
     for (const a of document.querySelectorAll('.menu a')) a.dataset.layer = 'drag';
+    window.figures?.refresh();
     window.swarm?.refresh();
   };
 
