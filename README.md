@@ -8,6 +8,7 @@
 - `page.js`, `editor.js`: put the settings on the page, and run the edit panel.
 - `swarm.js`, `swarm.css`: the cursors that rebuild the front page as you scroll. Any element with `data-layer="text|drag|box|image|line"` gets built; the `swarm` settings turn it off or change the crowd.
 - `crest.js`: the 3D DNA helix in the hero.
+- `front.notice` in `settings.js`: the yellow demo bar. Keep it until a licensed clinician and secure booking are in place.
 - `figures.js`: the small DNA, heartbeat and dividing-cell drawings.
 - `art/`: microscope pictures from Wellcome Collection, CC BY 4.0. That license needs the credit line under each picture (`credit` in `settings.js`) to stay.
 - `game/index.html`: page 2, at sacredholes.com/game/. The background picture is `hero.jpg`.

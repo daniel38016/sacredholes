@@ -8,6 +8,8 @@ body{background:var(--background);color:var(--text);font:500 1.0625rem/1.55 "Mer
 a{color:inherit}
 a:focus-visible,button:focus-visible{outline:3px solid var(--ink2);outline-offset:4px}
 
+.notice{padding:.6rem var(--gutter);background:var(--ink2);color:#14100a;font-size:.9375rem;font-weight:600;line-height:1.4;text-align:center}
+.notice[hidden]{display:none}
 .top{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:1rem 2.5rem;padding:.9rem var(--gutter);background:var(--background)}
 .brand{display:flex;align-items:center;gap:.7rem;font-weight:700;text-decoration:none;white-space:nowrap}
 .brand svg{width:2rem;height:2rem;flex:none}
@@ -52,28 +54,28 @@ h2{font-size:clamp(2.25rem,4.8vw,4.5rem)}
 .columns article{position:relative;padding-top:1.5rem}
 .columns hr{background:var(--ink)}
 .columns h3{width:fit-content;font-size:1.375rem;line-height:1.2;letter-spacing:-.015em;margin-bottom:.75rem}
-.hunt{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:2rem 4rem;align-items:center;padding:clamp(2.5rem,5vw,4.5rem) 0}
-.hunt .meta{display:flex;gap:1.5rem;margin-bottom:2rem;color:var(--quiet)}
-.hunt .meta .dot{color:#35d07f}
-.hunt .orange{width:fit-content;color:var(--ink);margin-bottom:.9rem}
-.hunt h3{width:fit-content;font-size:clamp(2.25rem,4.4vw,4rem);margin-bottom:1.1rem}
+.review{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:2rem 4rem;align-items:center;padding:clamp(2.5rem,5vw,4.5rem) 0}
+.review .meta{display:flex;gap:1.5rem;margin-bottom:2rem;color:var(--quiet)}
+.review .meta .dot{color:#35d07f}
+.review .orange{width:fit-content;color:var(--ink);margin-bottom:.9rem}
+.review h3{width:fit-content;font-size:clamp(2.25rem,4.4vw,4rem);margin-bottom:1.1rem}
 .tags{display:flex;flex-wrap:wrap;gap:.5rem 2.25rem;list-style:none;padding:0;margin:1.75rem 0;color:var(--quiet)}
 .go{display:inline-block;font-weight:700;text-underline-offset:.3em;text-decoration-thickness:1px}
-.hunt img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
-.hunt figcaption{margin-top:.75rem;font-size:.8125rem;line-height:1.45;color:var(--quiet)}
-.hunt figcaption a{display:inline-block;text-decoration:none}
-.hunt figcaption a:hover{text-decoration:underline;text-underline-offset:.3em}
+.review img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.review figcaption{margin-top:.75rem;font-size:.8125rem;line-height:1.45;color:var(--quiet)}
+.review figcaption a{display:inline-block;text-decoration:none}
+.review figcaption a:hover{text-decoration:underline;text-underline-offset:.3em}
 .figure{height:8.5rem;margin-bottom:1.5rem}
 .figure canvas{display:block;width:100%;height:100%}
-.oath{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:3rem 5rem;align-items:start}
-.oath h2{margin-bottom:1.75rem}
+.process{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:3rem 5rem;align-items:start}
+.process h2{margin-bottom:1.75rem}
 .rows{list-style:none;padding:0}
 .rows li{position:relative;display:flex;justify-content:space-between;gap:1.5rem;padding:1.15rem 0}
 .rows span:first-child{font-weight:700}.rows span:last-child{color:var(--soft);text-align:right}
 .contact{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:3rem 4rem;align-items:center}
 .contact h2{margin-bottom:1.75rem}
-.mail{display:block;background:var(--text);color:var(--background);padding:2.4rem 1.75rem;font-size:clamp(1.125rem,1.9vw,1.5rem);font-weight:700;text-decoration:none;overflow-wrap:anywhere}
-.mail:hover{background:var(--ink2)}
+.book{display:block;background:var(--text);color:var(--background);padding:2.4rem 1.75rem;font-size:clamp(1.125rem,1.9vw,1.5rem);font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+a.book:hover{background:var(--ink2)}
 .contact .go{margin-top:1.5rem}
 footer{padding-block:clamp(3rem,6vw,5rem) 7rem}
 .foot{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:2.5rem 4rem}
@@ -91,7 +93,7 @@ footer{padding-block:clamp(3rem,6vw,5rem) 7rem}
   .top .menu a,.top .menu a.lit{padding-inline:.6rem}
   .top .menu a:last-child{padding-inline:.7rem}
   html{scroll-padding-top:7rem}
-  .hero .split,.head,.hunt,.oath,.contact{grid-template-columns:minmax(0,1fr)}
+  .hero .split,.head,.review,.process,.contact{grid-template-columns:minmax(0,1fr)}
   .crest{max-width:19rem}
   .head .body{justify-self:start;max-width:34rem}
   .stats{grid-template-columns:1fr 1fr}
