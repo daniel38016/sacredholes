@@ -3,7 +3,7 @@
 window.startEditor = () => {
   const KEY = 'site-draft', published = JSON.stringify(window.SITE);
   const SAVE = 'https://github.com/daniel38016/sacredholes/edit/main/settings.js';
-  try { const d = JSON.parse(localStorage.getItem(KEY)); if (d) window.SITE = d; } catch {}
+  try { const d = JSON.parse(localStorage.getItem(KEY)); if (d) window.SITE = {...window.SITE, ...d}; } catch {}
   const css = document.createElement('style');
   css.textContent = `
   #edit{position:fixed;z-index:5;top:1rem;right:1rem;bottom:1rem;width:min(22rem,calc(100vw - 2rem));overflow:auto;background:#f3f6f9;color:#14202c;border-radius:12px;padding:1rem 1.1rem;font-size:.9375rem;line-height:1.35;display:flex;flex-direction:column;gap:1.1rem;color-scheme:light}
@@ -24,7 +24,7 @@ window.startEditor = () => {
   document.head.append(css);
 
   const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
-  const text = () => '// Everything on the front page. Change it here, or open sacredholes.com/?edit and use the panel.\nwindow.SITE = '
+  const text = () => '// Everything on the front page, and the menu on every page. Change it here, or open sacredholes.com/?edit and use the panel.\nwindow.SITE = '
     + JSON.stringify(window.SITE, null, 2) + ';\n';
   const changed = () => { render(); try { localStorage.setItem(KEY, JSON.stringify(window.SITE)); } catch {} };
   const field = (name, input) => el('label', {}, name, input);
@@ -32,7 +32,7 @@ window.startEditor = () => {
   const panel = el('aside', {id: 'edit'}); panel.setAttribute('aria-label', 'Edit this page');
 
   const build = () => {
-    const s = window.SITE, L = s.links;
+    const s = window.SITE, L = s.links, M = s.menu ||= [];
     const shut = el('button', {type: 'button', textContent: panel.classList.contains('shut') ? 'Show panel' : 'Hide', onclick() {
       this.textContent = panel.classList.toggle('shut') ? 'Show panel' : 'Hide'; }});
     const redo = f => () => { f(); changed(); build(); };
@@ -43,6 +43,12 @@ window.startEditor = () => {
     panel.replaceChildren(
       el('header', {}, el('strong', {textContent: 'Edit page'}), shut),
       el('fieldset', {}, el('legend', {textContent: 'Words'}), field('Name', typed(s, 'name')), field('About', typed(s, 'about', 'textarea'))),
+      el('fieldset', {}, el('legend', {textContent: 'Top menu, on every page'}),
+        ...M.map((m, i) => el('div', {className: 'link'}, field('Label', typed(m, 'label')), field('Link', typed(m, 'url')),
+          el('div', {className: 'row'},
+            el('button', {type: 'button', textContent: 'Move up', disabled: !i, onclick: redo(() => M.splice(i - 1, 0, M.splice(i, 1)[0]))}),
+            el('button', {type: 'button', textContent: 'Remove', onclick: redo(() => M.splice(i, 1))})))),
+        el('button', {type: 'button', textContent: 'Add menu link', onclick: redo(() => M.push({label: 'New link', url: 'https://'}))})),
       el('fieldset', {}, el('legend', {textContent: 'Buttons'}),
         ...L.map((l, i) => el('div', {className: 'link'}, field('Label', typed(l, 'label')), field('Link', typed(l, 'url')),
           el('div', {className: 'row'},

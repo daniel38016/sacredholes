@@ -1,6 +1,6 @@
 // Puts settings.js on the page and makes the buttons fluid.
 (() => {
-  const h1 = document.querySelector('h1'), about = document.querySelector('.about p'), nav = document.querySelector('nav');
+  const h1 = document.querySelector('h1'), about = document.querySelector('.about p'), nav = document.querySelector('.buttons');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const fluidButton = a => {
@@ -41,6 +41,7 @@
     }));
     for (const k in s.colors) document.documentElement.style.setProperty('--' + k, s.colors[k]);
     document.querySelector('meta[name=theme-color]').content = s.colors.background;
+    renderMenu();
     window.fluid?.refresh();
   };
 
