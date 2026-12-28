@@ -1,7 +1,7 @@
 // The edit panel at sacredholes.com/?edit. It only changes what you see, until you save the
 // result into settings.js on GitHub. A draft is kept in this browser so a refresh doesn't lose it.
 window.startEditor = () => {
-  const KEY = 'site-draft', published = JSON.stringify(window.SITE);
+  const KEY = 'site-draft-2', published = JSON.stringify(window.SITE);
   const SAVE = 'https://github.com/daniel38016/sacredholes/edit/main/settings.js';
   try { const d = JSON.parse(localStorage.getItem(KEY)); if (d) window.SITE = {...window.SITE, ...d}; } catch {}
   const css = document.createElement('style');
@@ -14,12 +14,13 @@ window.startEditor = () => {
   #edit input,#edit textarea{font:inherit;color:inherit;accent-color:#14202c}
   #edit input[type=text],#edit textarea{width:100%;padding:.45rem .55rem;border:1px solid #9aa8b5;border-radius:6px;background:#fff}
   #edit input[type=range]{width:55%}#edit input[type=color]{width:3.5rem;height:1.9rem;padding:0;border:1px solid #9aa8b5;border-radius:6px}
+  #edit details{display:grid;gap:.5rem}#edit details>*+*{margin-top:.5rem}#edit summary{font-weight:600;cursor:pointer}#edit details details{padding-left:.7rem}
   #edit .link{display:grid;gap:.4rem;padding-bottom:.8rem;border-bottom:1px solid #cdd6de}
   #edit button,#edit .save{font:inherit;font-weight:600;color:inherit;background:#dfe6ec;border:0;border-radius:6px;padding:.45rem .7rem;cursor:pointer;text-decoration:none;text-align:center}
   #edit button:hover{background:#cbd6df}#edit .strong{background:#14202c;color:#fff}#edit .strong:hover{background:#2b3d4e}
   #edit button:disabled{opacity:.4;cursor:default}
   #edit :focus-visible{outline:3px solid #1b7fb5;outline-offset:2px}
-  @media(min-width:641px){body:has(#edit:not(.shut)) main{padding-right:25rem}}
+  @media(min-width:641px){body:has(#edit:not(.shut)){padding-right:24rem}}
   @media(max-width:640px){#edit{top:auto;left:.5rem;right:.5rem;bottom:.5rem;width:auto;height:52svh}#edit.shut{left:auto;height:auto;bottom:.5rem}}`;
   document.head.append(css);
 
@@ -36,13 +37,26 @@ window.startEditor = () => {
     const shut = el('button', {type: 'button', textContent: panel.classList.contains('shut') ? 'Show panel' : 'Hide', onclick() {
       this.textContent = panel.classList.toggle('shut') ? 'Show panel' : 'Hide'; }});
     const redo = f => () => { f(); changed(); build(); };
-    const colors = {background: 'Background', text: 'Text', ink: 'Ink, left side', ink2: 'Ink, right side', water: 'Water and mouse trail'};
-    const sliders = {current: 'Current', ink: 'Ink amount', swirl: 'Swirl', linger: 'How long ink lasts', touch: 'Mouse strength'};
+    const colors = {background: 'Background', text: 'Text', quiet: 'Second headline line', ink: 'Labels and numbers', ink2: 'Hover and focus'};
+    const sliders = {agents: ['Cursors', 4, 120, 1], speed: ['Speed', .25, 4, .05], trails: ['Trails', 0, 1.25, .05]};
+    // Every word on the front page: a field per text, a group per section, and add/move/remove for lists.
+    const title = key => typeof key === 'number' ? 'Text' : ({line1: 'Headline, first line', line2: 'Headline, second line', url: 'Link', link: 'Link text', image: 'Picture file'})[key] || key[0].toUpperCase() + key.slice(1);
+    const words = (obj, key) => {
+      const v = obj[key];
+      if (typeof v === 'string') return field(title(key), typed(obj, key, key === 'text' ? 'textarea' : 'input'));
+      if (!Array.isArray(v)) return el('details', {}, el('summary', {textContent: title(key)}), ...Object.keys(v).map(k => words(v, k)));
+      return el('details', {}, el('summary', {textContent: title(key)}),
+        ...v.map((item, i) => el('div', {className: 'link'}, ...(typeof item === 'string' ? [words(v, i)] : Object.keys(item).map(k => words(item, k))),
+          el('div', {className: 'row'},
+            el('button', {type: 'button', textContent: 'Move up', disabled: !i, onclick: redo(() => v.splice(i - 1, 0, v.splice(i, 1)[0]))}),
+            el('button', {type: 'button', textContent: 'Remove', disabled: v.length < 2, onclick: redo(() => v.splice(i, 1))})))),
+        el('button', {type: 'button', textContent: 'Add another', onclick: redo(() => v.push(structuredClone(v[v.length - 1])))}));
+    };
     const status = el('p'); status.setAttribute('role', 'status');
     const code = el('textarea', {rows: 6, readOnly: true, hidden: true}); code.setAttribute('aria-label', 'Settings to copy');
     panel.replaceChildren(
       el('header', {}, el('strong', {textContent: 'Edit page'}), shut),
-      el('fieldset', {}, el('legend', {textContent: 'Words'}), field('Name', typed(s, 'name')), field('About', typed(s, 'about', 'textarea'))),
+      el('fieldset', {}, el('legend', {textContent: 'Words'}), field('Name', typed(s, 'name')), ...Object.keys(s.front).map(k => words(s.front, k))),
       el('fieldset', {}, el('legend', {textContent: 'Top menu, on every page'}),
         ...M.map((m, i) => el('div', {className: 'link'}, field('Label', typed(m, 'label')), field('Link', typed(m, 'url')),
           el('div', {className: 'row'},
@@ -58,8 +72,11 @@ window.startEditor = () => {
         el('button', {type: 'button', textContent: 'Add button', onclick: redo(() => L.push({label: 'New button', url: 'https://', main: false}))})),
       el('fieldset', {}, el('legend', {textContent: 'Colors'}), ...Object.keys(colors).map(k =>
         el('label', {className: 'row', style: 'display:flex'}, colors[k], el('input', {type: 'color', value: s.colors[k], oninput() { s.colors[k] = this.value; changed(); }})))),
-      el('fieldset', {}, el('legend', {textContent: 'Fluid'}), ...Object.keys(sliders).map(k =>
-        el('label', {className: 'row', style: 'display:flex'}, sliders[k], el('input', {type: 'range', min: 0, max: 3, step: .05, value: s.fluid[k], oninput() { s.fluid[k] = +this.value; changed(); }})))),
+      el('fieldset', {}, el('legend', {textContent: 'Swarm'}),
+        el('label', {className: 'row', style: 'display:flex'}, 'Play when the page opens', el('input', {type: 'checkbox', checked: s.swarm.on, onchange() { s.swarm.on = this.checked; changed(); }})),
+        ...Object.entries(sliders).map(([k, [name, min, max, step]]) =>
+          el('label', {className: 'row', style: 'display:flex'}, name, el('input', {type: 'range', min, max, step, value: s.swarm[k], oninput() { s.swarm[k] = +this.value; changed(); }}))),
+        el('button', {type: 'button', textContent: 'Play the swarm', onclick: () => window.swarm?.start()})),
       el('fieldset', {}, el('legend', {textContent: 'Save'}),
         el('p', {textContent: 'Copy your settings, open settings.js on GitHub, replace everything in it, then choose Commit changes.'}),
         el('button', {type: 'button', className: 'strong', textContent: 'Copy settings', async onclick() {

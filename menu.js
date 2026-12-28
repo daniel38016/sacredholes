@@ -5,7 +5,7 @@ window.renderMenu = () => {
   for (const k in window.SITE.colors) document.documentElement.style.setProperty('--' + k, window.SITE.colors[k]);
   const links = (window.SITE.menu || []).map(m => {
     const a = Object.assign(document.createElement('a'), {textContent: m.label, href: m.url});
-    if (a.origin === location.origin && a.pathname === here) a.setAttribute('aria-current', 'page');
+    if (a.origin === location.origin && a.pathname === here && !a.hash) a.setAttribute('aria-current', 'page');
     a.onpointerenter = a.onfocus = () => flow(a);
     return a;
   });

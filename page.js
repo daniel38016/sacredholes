@@ -1,53 +1,76 @@
-// Puts settings.js on the page and makes the buttons fluid.
+// Puts settings.js on the front page. data-layer marks each piece the swarm (swarm.js) places:
+// text is typed, drag is carried in, box and image grow from a grey placeholder, line is drawn.
 (() => {
-  const h1 = document.querySelector('h1'), about = document.querySelector('.about p'), nav = document.querySelector('.buttons');
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const fluidButton = a => {
-    let x = 0, y = 0, vx = 0, vy = 0, tx = 0, ty = 0, running = false;
-    const spring = () => {
-      vx = (vx + (tx - x) * .12) * .78; vy = (vy + (ty - y) * .12) * .78; x += vx; y += vy;
-      const speed = Math.min(.12, Math.hypot(vx, vy) * .02), wide = Math.abs(vx) > Math.abs(vy) ? 1 : -1;
-      a.style.transform = `translate(${x.toFixed(2)}px,${y.toFixed(2)}px) scale(${1 + speed * wide},${1 - speed * wide})`;
-      running = Math.abs(vx) + Math.abs(vy) + Math.abs(tx - x) + Math.abs(ty - y) > .05;
-      if (running) requestAnimationFrame(spring); else if (!tx && !ty) a.style.transform = '';
-    };
-    const go = () => { if (!running) { running = true; requestAnimationFrame(spring); } };
-    const pour = power => window.fluid?.burst(a.getBoundingClientRect(), power);
-    a.addEventListener('pointerenter', () => pour(1));
-    a.addEventListener('focus', () => pour(1));
-    a.addEventListener('pointerdown', () => pour(2));
-    if (calm) return;
-    a.addEventListener('pointermove', e => {
-      const r = a.getBoundingClientRect();
-      tx = (e.clientX - r.left + x - r.width / 2) * .22; ty = (e.clientY - r.top + y - r.height / 2) * .35; go();
-    });
-    a.addEventListener('pointerleave', () => { tx = ty = 0; go(); });
-  };
+  const page = document.getElementById('page'), brand = document.querySelector('.brand span');
+  const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+  const layer = (kind, tag, props, ...kids) => { const e = el(tag, props, ...kids); e.dataset.layer = kind; return e; };
+  const text = (tag, className, words) => layer('text', tag, {className, textContent: words});
+  const line = () => layer('line', 'hr');
+  const two = n => String(n).padStart(2, '0');
+  const heading = (tag, s) => el(tag, {}, text('span', '', s.line1), ' ', text('span', '', s.line2));
+  const eyebrow = (n, words) => layer('drag', 'p', {className: 'eyebrow'}, el('b', {textContent: `[${two(n)}]`}), ' ' + words);
+  const measured = list => { for (const e of list) e.dataset.measure = ''; return list; };
+  const section = (id, fx, ...kids) => { const e = el('section', {id}, line(), ...kids); e.dataset.fx = fx; return e; };
+  const head = (n, s) => el('div', {className: 'head'}, el('div', {}, eyebrow(n, s.eyebrow), heading('h2', s)), text('p', 'body', s.text));
+  const crest = el('canvas', {id: 'crest'});
+  crest.setAttribute('aria-hidden', 'true');
 
   window.render = () => {
-    const s = window.SITE, words = s.name.trim().split(/\s+/);
-    document.title = s.name;
-    h1.setAttribute('aria-label', s.name);
-    h1.style.setProperty('--letters', Math.max(4, ...words.map(w => w.length)));
-    h1.style.setProperty('--lines', Math.max(2, words.length));
-    h1.replaceChildren(...words.map(w => Object.assign(document.createElement('span'), {textContent: w})));
-    about.textContent = s.about;
-    nav.replaceChildren(...s.links.map(l => {
-      const a = Object.assign(document.createElement('a'), {textContent: l.label, href: l.url});
-      if (l.main) a.className = 'main';
-      fluidButton(a);
-      return a;
-    }));
+    const s = window.SITE, f = s.front;
+    document.title = brand.textContent = s.name;
     for (const k in s.colors) document.documentElement.style.setProperty('--' + k, s.colors[k]);
     document.querySelector('meta[name=theme-color]').content = s.colors.background;
+
+    const hero = el('section', {className: 'hero', id: 'top'},
+      el('div', {className: 'split'},
+        el('div', {},
+          layer('drag', 'p', {className: 'eyebrow dot', textContent: f.hero.eyebrow}), heading('h1', f.hero), text('p', 'body', f.hero.text),
+          el('div', {className: 'buttons'}, ...s.links.map(l => layer('box', 'a', {href: l.url, textContent: l.label, className: l.main ? 'main' : ''})))),
+        layer('image', 'div', {className: 'crest'}, crest)),
+      el('dl', {className: 'stats'}, line(), ...f.stats.map(x => el('div', {}, layer('drag', 'dt', {textContent: x.label}), layer('drag', 'dd', {textContent: x.value})))));
+
+    const arts = section('arts', '', head(1, f.arts), el('div', {className: 'columns'},
+      ...f.arts.items.map(x => el('article', {}, line(), text('h3', '', x.title), text('p', 'body', x.text)))));
+
+    const hunts = section('hunts', 'margin ruler', head(2, f.hunts), ...f.hunts.items.map((x, i) =>
+      el('article', {className: 'hunt'}, line(),
+        el('div', {},
+          el('p', {className: 'meta label'}, layer('drag', 'span', {textContent: `${x.kind} / ${two(i + 1)}`}), layer('drag', 'span', {className: 'dot', textContent: x.status})),
+          layer('drag', 'p', {className: 'label orange', textContent: x.label}),
+          text('h3', '', x.title), text('p', 'body', x.text),
+          el('ul', {className: 'tags'}, ...measured(x.tags.map(t => layer('drag', 'li', {textContent: t})))),
+          layer('drag', 'a', {className: 'go', href: x.url, textContent: x.link})),
+        layer('image', 'img', {src: x.image, alt: '', width: 960, height: 640}))));
+
+    const oath = section('oath', 'margin', eyebrow(3, f.oath.eyebrow), el('div', {className: 'oath'},
+      el('div', {}, heading('h2', f.oath), text('p', 'body', f.oath.text)),
+      el('ol', {className: 'rows'}, ...f.oath.items.map(x => el('li', {}, line(), text('span', '', x.title), text('span', '', x.text))))));
+
+    const contact = section('contact', 'crop', el('div', {className: 'contact'},
+      el('div', {}, eyebrow(4, f.contact.eyebrow), heading('h2', f.contact), text('p', 'body', f.contact.text)),
+      el('div', {}, layer('box', 'a', {className: 'mail', href: 'mailto:' + f.contact.email, textContent: f.contact.email}),
+        layer('drag', 'a', {className: 'go', href: f.contact.url, textContent: f.contact.link}))));
+
+    const column = (name, links) => el('div', {}, layer('drag', 'p', {className: 'label', textContent: name}),
+      ...links.map(l => layer('drag', 'a', {href: l.url, textContent: l.label})));
+    const replay = el('button', {type: 'button', textContent: 'Replay the rebuild', onclick: () => window.swarm?.start(),
+      hidden: matchMedia('(prefers-reduced-motion: reduce)').matches});
+    const footer = el('footer', {}, line(),
+      el('div', {className: 'foot'},
+        el('div', {}, text('p', 'body', f.footer.text)),
+        column('Hunts', f.hunts.items.map(x => ({label: x.title, url: '#hunts'}))), column('Site', s.menu)),
+      el('div', {className: 'end'}, text('span', '', f.footer.note), replay));
+    footer.dataset.fx = '';
+
+    page.replaceChildren(hero, arts, hunts, oath, contact, footer);
     renderMenu();
-    window.fluid?.refresh();
+    for (const a of document.querySelectorAll('.menu a')) a.dataset.layer = 'drag';
+    window.swarm?.refresh();
   };
 
   if (new URLSearchParams(location.search).has('edit') || window.PREVIEW) {
-    if (window.PREVIEW) return addEventListener('load', () => window.startEditor());
-    document.head.append(Object.assign(document.createElement('script'), {src: 'editor.js', onload: () => window.startEditor()}));
+    if (window.PREVIEW) addEventListener('load', () => window.startEditor());
+    else document.head.append(el('script', {src: 'editor.js', onload: () => window.startEditor()}));
   }
 })();
 render();

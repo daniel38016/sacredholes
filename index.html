@@ -4,48 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daniel Fekadu</title>
-<meta name="description" content="Daniel Fekadu works on data center servers in Memphis and is making Sacred Holes, a 3D driving game for the browser.">
+<meta name="description" content="Daniel Fekadu's site, and the home of Sacred Holes, a 3D driving game for the browser.">
 <meta property="og:title" content="Daniel Fekadu">
-<meta property="og:description" content="Data center servers in Memphis, and Sacred Holes, a 3D driving game for the browser.">
+<meta property="og:description" content="The home of Sacred Holes, a 3D driving game for the browser.">
 <meta property="og:image" content="https://sacredholes.com/hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0c1622">
+<meta name="theme-color" content="#0a0b0c">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="merrow-sans.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face{font-family:"Merrow Sans";src:url(merrow-sans.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@view-transition{navigation:auto}
-:root{--background:#0c1622;--text:#fff6ea;--ink:#ff7a4d;--ink2:#ffcf7a}
-*{box-sizing:border-box;margin:0}
-body{min-height:100svh;background:var(--background);color:var(--text);font:500 1.125rem/1.5 "Merrow Sans",system-ui,sans-serif}
-#fluid-canvas{position:fixed;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.2s}
-#fluid-canvas.on{opacity:1}
-main{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(1.5rem,4svh,3rem);padding:clamp(1.25rem,4.5vw,4.5rem)}
-h1{--letters:6;--lines:2;font-size:min(clamp(4rem,min(18vw,calc(68svh/var(--lines))),19rem),calc(140vw/var(--letters)));line-height:.86;font-weight:700;letter-spacing:-.04em;margin:0 0 auto -.05em}
-h1 span{display:block;width:max-content}
-.about{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:2rem 4rem}
-.about p{max-width:36rem;font-size:clamp(1.125rem,1.6vw,1.5rem);line-height:1.4;text-shadow:0 0 1.2em var(--background)}
-.buttons{display:flex;flex-wrap:wrap;gap:.9rem}
-.buttons a{color:inherit;font-weight:700;font-size:1.25rem;text-decoration:none;padding:.85rem 1.75rem;border-radius:99px;background:color-mix(in srgb,var(--text) 14%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--text) 45%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);will-change:transform}
-.buttons a.main{background:var(--text);color:var(--background)}
-.buttons a:focus-visible{outline:3px solid var(--ink2);outline-offset:4px}
-@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}#fluid-canvas{transition:none}}
-</style>
 <link rel="stylesheet" href="menu.css">
+<link rel="stylesheet" href="front.css">
+<link rel="stylesheet" href="swarm.css">
 </head>
 <body>
-<canvas id="fluid-canvas" aria-hidden="true"></canvas>
-<main>
+<header class="top">
+  <a class="brand" href="/" data-layer="drag"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#f3f4f2"/><path transform="translate(20.2 11) scale(3.1)" d="M7.4 1.2Q6.4 0 4 0Q.4 0 .4 2.6Q.4 4.7 4 5Q7.6 5.3 7.6 7.5Q7.6 10 3.8 10Q1 10 0 8.6" fill="none" stroke="#10151c" stroke-width="1.7" stroke-linecap="round"/><path d="M14 53H50" stroke="#ff7a4d" stroke-width="4" stroke-linecap="round"/></svg><span></span></a>
   <nav class="menu" aria-label="Main"></nav>
-  <h1></h1>
-  <div class="about">
-    <p></p>
-    <nav class="buttons" aria-label="Links"></nav>
-  </div>
-</main>
+</header>
+<main id="page"></main>
 <script src="settings.js"></script>
 <script src="menu.js"></script>
 <script src="page.js"></script>
-<script src="fluid.js"></script>
+<script src="crest.js"></script>
+<script src="swarm.js"></script>
 </body>
 </html>

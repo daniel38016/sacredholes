@@ -2,10 +2,13 @@
 
 - `settings.js`: the menu on every page, and the front page's words, buttons, links, colors and fluid settings. Start here.
 - https://sacredholes.com/?edit: the same settings as a live panel. Copy the result into `settings.js`.
-- `index.html`: the front page's layout and styling.
+- `index.html`: the front page's shell.
 - `menu.js`, `menu.css`: the top menu. A new page needs both, plus `settings.js` and `<nav class="menu">`.
+- `front.css`: the front page's styling.
 - `page.js`, `editor.js`: put the settings on the page, and run the edit panel.
-- `fluid.js`: the moving ink behind the front page.
+- `swarm.js`, `swarm.css`: the cursors that rebuild the front page as you scroll. Any element with `data-layer="text|drag|box|image|line"` gets built; the `swarm` settings turn it off or change the crowd.
+- `crest.js`: the 3D crest in the hero.
+- `art/`: placeholder pictures for the hunts.
 - `game/index.html`: page 2, at sacredholes.com/game/. The background picture is `hero.jpg`.
 
 The game itself lives in https://github.com/daniel38016/sacred-holes and is played at https://daniel38016.github.io/sacred-holes/
