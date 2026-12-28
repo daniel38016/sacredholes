@@ -76,8 +76,8 @@ section.kind{padding:1.5rem 0 clamp(3rem,5vw,4.5rem)}
 .kind .orange{width:fit-content;color:var(--ink);line-height:1.5;margin-bottom:1.75rem}
 .goods{display:grid;grid-template-columns:repeat(auto-fill,minmax(13.5rem,1fr));gap:2.75rem 1.5rem;list-style:none;padding:0}
 .goods li{display:flex;flex-direction:column;align-items:flex-start}
-.drawing{width:100%;aspect-ratio:1;margin-bottom:1.1rem;background:color-mix(in srgb,var(--text) 4%,var(--background));color:var(--soft)}
-.drawing svg{display:block;width:100%;height:100%;padding:14%}
+.photo{width:100%;aspect-ratio:1;margin-bottom:1.1rem;background:#f3f3f2;display:grid;place-items:center;padding:10%}
+.photo img{display:block;width:100%;height:100%;object-fit:contain}
 .goods h3{font-size:1.125rem;line-height:1.25;letter-spacing:-.01em}
 .goods .maker{color:var(--soft);font-size:.9375rem}
 .goods .price{display:flex;flex-wrap:wrap;gap:.2rem 1rem;align-items:baseline;margin:.5rem 0 .6rem;font-variant-numeric:tabular-nums}

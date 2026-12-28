@@ -38,19 +38,12 @@
     return footer;
   };
 
-  const drawing = x => {
-    const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), use = document.createElementNS(NS, 'use');
-    use.setAttribute('href', '/art/goods.svg#' + x.drawing);
-    svg.setAttribute('aria-hidden', 'true');
-    svg.append(use);
-    const box = layer('image', 'div', {className: 'drawing'}, svg);
-    box.style.setProperty('--c', x.color);
-    return box;
-  };
+  const photo = x => layer('image', 'div', {className: 'photo'},
+    el('img', {src: x.image, alt: `${x.title}, ${x.maker}`, loading: 'lazy'}));
   const good = (x, g) => {
     const link = x.url && layer('drag', 'a', {className: 'go', href: x.url, target: '_blank', rel: (x.paid ? 'sponsored ' : '') + 'noopener noreferrer', textContent: g.link + ' ↗'});
     if (link) link.setAttribute('aria-label', `${g.link}: ${x.title}, ${x.maker}`);
-    return el('li', {}, drawing(x), text('h3', '', x.title), layer('drag', 'p', {className: 'maker', textContent: x.maker}),
+    return el('li', {}, photo(x), text('h3', '', x.title), layer('drag', 'p', {className: 'maker', textContent: x.maker}),
       el('p', {className: 'price'}, layer('drag', 'span', {textContent: x.price}), ...(x.paid && x.url ? [layer('drag', 'span', {className: 'paid', textContent: g.paid})] : [])),
       ...(link ? [link] : []));
   };

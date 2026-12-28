@@ -41,7 +41,7 @@ window.startEditor = () => {
     const colors = {background: 'Background', text: 'Text', quiet: 'Second headline line', ink: 'Labels and numbers', ink2: 'Hover and focus'};
     const sliders = {agents: ['Cursors', 4, 120, 1], speed: ['Speed', .25, 4, .05], trails: ['Trails', 0, 1.25, .05], crest: ['DNA and drawings', 0, 2, .05]};
     // Every word on the front page: a field per text, a group per section, and add/move/remove for lists.
-    const title = key => typeof key === 'number' ? 'Text' : ({line1: 'Headline, first line', line2: 'Headline, second line', url: 'Link', link: 'Link text', image: 'Picture file', alt: 'Picture description', credit: 'Picture credit', creditUrl: 'Picture credit link', play: 'Play button text', playUrl: 'Play button link', paid: 'Paid link', drawing: 'Drawing, a name from art/goods.svg', color: 'Drawing color', button: 'Button text', buttonUrl: 'Button link, blank for none', figure: 'Drawing: dna, pulse or cell'})[key] || key[0].toUpperCase() + key.slice(1);
+    const title = key => typeof key === 'number' ? 'Text' : ({line1: 'Headline, first line', line2: 'Headline, second line', url: 'Link', link: 'Link text', image: 'Picture file', alt: 'Picture description', credit: 'Picture credit', creditUrl: 'Picture credit link', play: 'Play button text', playUrl: 'Play button link', paid: 'Paid link', button: 'Button text', buttonUrl: 'Button link, blank for none', figure: 'Drawing: dna, pulse or cell'})[key] || key[0].toUpperCase() + key.slice(1);
     const words = (obj, key) => {
       const v = obj[key];
       if (typeof v === 'boolean') return el('label', {style: 'display:flex;align-items:center;gap:.4rem'}, el('input', {type: 'checkbox', checked: v, onchange() { obj[key] = this.checked; changed(); }}), title(key));

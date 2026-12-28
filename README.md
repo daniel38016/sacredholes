@@ -12,6 +12,6 @@
 - `figures.js`: the small DNA, heartbeat and dividing-cell drawings.
 - `art/`: microscope pictures from Wellcome Collection, CC BY 4.0. That license needs the credit line under each picture (`credit` in `settings.js`) to stay.
 - `game/index.html`: page 2, at sacredholes.com/game/: the game, then the goods. It uses the same styling and scripts as the front page. Its words and products are under `page2` in `settings.js`.
-- `art/goods.svg`: the product drawings. A product's `drawing` is the name of one of its symbols.
+- `art/goods/`: the 35 product photos for page two.
 
 The game itself lives in https://github.com/daniel38016/sacred-holes and is played at https://daniel38016.github.io/sacred-holes/
