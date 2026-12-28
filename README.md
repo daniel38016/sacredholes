@@ -1,6 +1,6 @@
 # sacredholes.com
 
-- `settings.js`: the menu on every page, and the front page's words, buttons, links, colors and fluid settings. Start here.
+- `settings.js`: the menu on every page, and the front page's words, buttons, links, colors and motion settings. Start here.
 - https://sacredholes.com/?edit: the same settings as a live panel. Copy the result into `settings.js`.
 - `index.html`: the front page's shell.
 - `menu.js`, `menu.css`: the top menu. A new page needs both, plus `settings.js` and `<nav class="menu">`.

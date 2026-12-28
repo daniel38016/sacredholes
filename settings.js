@@ -98,8 +98,9 @@ window.SITE = {
   },
   "swarm": {
     "on": true,
-    "agents": 44,
-    "speed": 1,
-    "trails": 1
+    "agents": 30,
+    "speed": 0.7,
+    "trails": 0.6,
+    "crest": 0.6
   }
 };

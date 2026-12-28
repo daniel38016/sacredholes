@@ -38,7 +38,7 @@ window.startEditor = () => {
       this.textContent = panel.classList.toggle('shut') ? 'Show panel' : 'Hide'; }});
     const redo = f => () => { f(); changed(); build(); };
     const colors = {background: 'Background', text: 'Text', quiet: 'Second headline line', ink: 'Labels and numbers', ink2: 'Hover and focus'};
-    const sliders = {agents: ['Cursors', 4, 120, 1], speed: ['Speed', .25, 4, .05], trails: ['Trails', 0, 1.25, .05]};
+    const sliders = {agents: ['Cursors', 4, 120, 1], speed: ['Speed', .25, 4, .05], trails: ['Trails', 0, 1.25, .05], crest: ['3D crest spin', 0, 2, .05]};
     // Every word on the front page: a field per text, a group per section, and add/move/remove for lists.
     const title = key => typeof key === 'number' ? 'Text' : ({line1: 'Headline, first line', line2: 'Headline, second line', url: 'Link', link: 'Link text', image: 'Picture file'})[key] || key[0].toUpperCase() + key.slice(1);
     const words = (obj, key) => {

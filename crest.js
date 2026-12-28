@@ -85,7 +85,7 @@
     if (gap < 30) return;
     last = now;
     if (gap < 1000) {
-      clock += Math.min(.05, gap / 1000);
+      clock += Math.min(.05, gap / 1000) * (window.SITE.swarm?.crest ?? 1);
       slow = gap > 60 ? slow + 1 : Math.max(0, slow - 1);
       if (slow > 12 && quality > .3) { quality *= .7; slow = 0; }
     }
