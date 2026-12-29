@@ -13,6 +13,7 @@ Five pages, each one shell plus shared scripts:
 - `crest.js`, `figures.js`: the 3D helix and the small lab drawings.
 - `front.css`, `menu.css`: the styling.
 - `lab.notice` in `settings.js`: the yellow demo bar. Keep it until a licensed clinician and secure booking are in place.
+- `finds.shops` in `settings.js`: plain links to items in real shops. No tracking or affiliate codes.
 - `art/finds/`: the 35 object photos. `art/game-street.webp`: a frame from the game.
 
 - `build.mjs`: run `node build.mjs` after changing `settings.js`. It copies the words into the HTML for search engines and AI tools, and writes `robots.txt` and `sitemap.xml`.

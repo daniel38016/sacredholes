@@ -60,8 +60,13 @@
         el('section', {className: 'pair'}, heading('h2', l.closed), body(l.closed.text)),
         next(s)];
     },
-    finds: s => [el('section', {className: 'intro finds-intro'}, heading('h1', s.finds), body(s.finds.text)), wall(s.finds), next(s)]
+    finds: s => [el('section', {className: 'intro finds-intro'}, heading('h1', s.finds), body(s.finds.text)), wall(s.finds), shops(s.finds.shops), next(s)]
   };
+
+  // ---- plain links to things in real shops, grouped by kind ----
+  const shops = o => el('section', {className: 'shops'}, el('div', {className: 'pair'}, heading('h2', o), body(o.text)),
+    el('div', {className: 'groups'}, ...[...new Set(o.items.map(x => x.kind))].map(kind => el('div', {}, el('h3', {textContent: kind}),
+      el('ul', {}, ...o.items.filter(x => x.kind === kind).map(x => el('li', {}, el('a', {href: x.url, target: '_blank', rel: 'noopener'}, el('span', {textContent: x.title}), el('small', {textContent: new URL(x.url).hostname.replace(/^www\./, '')})))))))));
 
   // ---- the wall of finds: filter, shuffle and keep ----
   const KEY = 'kept';
