@@ -1,4 +1,4 @@
-// Puts settings.js on the page: <body data-page="home|game|lab|finds">. data-layer marks the few pieces the cursors (swarm.js) build.
+// Puts settings.js on the page: <body data-page="home|peek|game|lab|finds">. data-layer marks the few pieces the cursors (swarm.js) build.
 (() => {
   const main = document.getElementById('page'), notice = document.querySelector('.notice'), which = document.body.dataset.page;
   const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
@@ -9,10 +9,18 @@
   const pic = (src, alt = '', lazy) => el('img', {alt, decoding: 'async', ...(lazy ? {loading: 'lazy'} : {}), src});
   const drawing = (name, id) => { const c = el('canvas'); if (id) c.id = id; else c.dataset.figure = name; c.setAttribute('aria-hidden', 'true'); return c; };
 
+  // Hands text to the phone's share sheet, or copies it on a computer and says so on the button.
+  window.shareText = async (text, button) => {
+    const label = button.dataset.label ||= button.textContent, say = t => { button.textContent = t; clearTimeout(button.timer); button.timer = setTimeout(() => { button.textContent = label; }, 2200); };
+    if (navigator.share && matchMedia('(hover: none)').matches) { try { await navigator.share({text}); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    try { await navigator.clipboard.writeText(text); say('Copied'); } catch { prompt('Copy this:', text); }
+  };
+  const go = (label, url) => el('a', {className: 'main', href: url, textContent: label});
+
   // A round way into another page.
   const door = (d, s, small) => {
     const found = s.finds.items, one = found[Math.floor(Math.random() * found.length)];
-    const inside = {game: () => pic(s.game.image), dna: () => small ? drawing('dna') : el('span', {className: 'crest'}, drawing('', 'crest')), finds: () => pic(one.image)}[d.shows];
+    const inside = {peek: () => el('span', {className: 'glimpse'}, pic('/art/finds/band-figures.webp')), game: () => pic(s.game.image), dna: () => small ? drawing('dna') : el('span', {className: 'crest'}, drawing('', 'crest')), finds: () => pic(one.image)}[d.shows];
     const a = el('a', {className: `door ${d.shows}`, href: d.url},
       liquid('circle', inside?.() || '', el('span', {className: 'words'}, el('strong', {textContent: d.title}), el('span', {textContent: d.text}))));
     a.dataset.hole = '';
@@ -25,13 +33,17 @@
 
   const pages = {
     home: s => {
-      return [el('section', {className: 'home'}, el('div', {className: 'intro'}, heading('h1', s.home), body(s.home.text)),
+      return [el('section', {className: 'home'}, el('div', {className: 'intro'}, heading('h1', s.home), body(s.home.text), go(s.home.button, s.home.buttonUrl)),
         el('div', {className: 'doors'}, ...s.home.doors.map(d => door(d, s))))];
     },
+    peek: s => [
+      el('section', {className: 'peek'}, el('div', {className: 'intro'}, heading('h1', s.peek), body(s.peek.text)), window.peek(s)),
+      next(s)],
     game: s => {
       const g = s.game, shot = el('div', {className: 'shot'}, liquid('tile', pic(g.image, g.alt)));
       return [
-        el('section', {className: 'hero wide'}, el('div', {}, heading('h1', g), body(g.text), layer('box', 'button', {type: 'button', className: 'main play', textContent: g.play})), shot),
+        el('section', {className: 'hero wide'}, el('div', {}, heading('h1', g), body(g.text), layer('box', 'button', {type: 'button', className: 'main play', textContent: g.play}),
+          el('div', {className: 'phone'}, body(g.phone.text), el('div', {className: 'acts'}, go(g.phone.other, '/peek/'), el('button', {type: 'button', className: 'quiet', textContent: g.phone.send, onclick() { window.shareText('https://sacredholes.com/game/', this); }})))), shot),
         el('section', {className: 'pair', id: 'controls'}, el('div', {}, heading('h2', g.controls), body(g.controls.text)),
           el('dl', {className: 'keys'}, ...g.controls.items.map(x => el('div', {}, el('dt', {}, el('kbd', {textContent: x.key})), el('dd', {textContent: x.does}))))),
         el('section', {className: 'pair'}, heading('h2', g.status), body(g.status.text)),
@@ -56,13 +68,17 @@
   const wall = f => {
     let kept = new Set(), open = f.all, order = f.items.map((_, i) => i);
     try { kept = new Set(JSON.parse(localStorage.getItem(KEY)) || []); } catch {}
-    const count = name => name === f.all ? f.items.length : name === f.kept ? f.items.filter(x => kept.has(x.image)).length : f.items.filter(x => x.kind === name).length;
+    // A link from a friend ends in #k= and the names of the objects they kept.
+    const id = x => x.image.split('/').pop().replace(/\.\w+$/, ''), sent = new Set((/^#k=([\w.-]+)/.exec(location.hash)?.[1] || '').split('.')), theirs = f.items.filter(x => sent.has(id(x)));
+    if (theirs.length) open = f.shared;
+    const count = name => name === f.shared ? theirs.length : name === f.all ? f.items.length : name === f.kept ? f.items.filter(x => kept.has(x.image)).length : f.items.filter(x => x.kind === name).length;
     const mark = el('i'), list = el('ul', {className: 'wall'}), empty = el('p', {className: 'body empty', textContent: f.empty, hidden: true});
-    const tabs = [f.all, ...new Set(f.items.map(x => x.kind)), f.kept].map(name => {
+    const tabs = [...(theirs.length ? [f.shared] : []), f.all, ...new Set(f.items.map(x => x.kind)), f.kept].map(name => {
       const b = el('button', {type: 'button', onclick: () => { open = name; show(); }}, name + ' ', el('small'));
       return {name, b};
     });
-    const label = () => { for (const {name, b} of tabs) { b.lastChild.textContent = count(name); b.setAttribute('aria-pressed', name === open); b.classList.toggle('lit', name === open); } };
+    const send = el('button', {type: 'button', className: 'shuffle', textContent: f.share, onclick() { window.shareText(`https://sacredholes.com/finds/#k=${f.items.filter(x => kept.has(x.image)).map(id).join('.')}`, this); }});
+    const label = () => { for (const {name, b} of tabs) { b.lastChild.textContent = count(name); b.setAttribute('aria-pressed', name === open); b.classList.toggle('lit', name === open); } send.hidden = !count(f.kept); };
     const tiles = f.items.map(x => {
       const skin = liquid('tile', pic(x.image, '', true)), state = el('span', {className: 'state'});
       const b = el('button', {type: 'button', onclick(e) {
@@ -81,7 +97,7 @@
     const show = () => {
       const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const was = new Map([...list.children].map(t => [t, t.getBoundingClientRect()]));
-      const now = order.filter(i => open === f.all || (open === f.kept ? kept.has(f.items[i].image) : f.items[i].kind === open)).map(i => tiles[i]);
+      const now = order.filter(i => open === f.all || (open === f.shared ? theirs.includes(f.items[i]) : open === f.kept ? kept.has(f.items[i].image) : f.items[i].kind === open)).map(i => tiles[i]);
       now.forEach((t, i) => t.classList.toggle('big', i % 9 === 0 && now.length > 4));
       list.replaceChildren(...now);
       empty.hidden = now.length > 0;
@@ -99,7 +115,7 @@
       for (let i = order.length; --i > 0;) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
       show();
     }});
-    const bar = el('div', {className: 'bar'}, el('div', {className: 'tabs', role: 'group', ariaLabel: 'Show'}, mark, ...tabs.map(t => t.b)), shuffle);
+    const bar = el('div', {className: 'bar'}, el('div', {className: 'tabs', role: 'group', ariaLabel: 'Show'}, mark, ...tabs.map(t => t.b)), el('div', {className: 'acts'}, send, shuffle));
     ready.push(show, () => document.fonts.ready.then(place)); addEventListener('resize', place);
     const stick = () => document.body.classList.toggle('stuck', bar.getBoundingClientRect().top <= 82);
     addEventListener('scroll', stick, {passive: true}); ready.push(stick);
