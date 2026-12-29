@@ -14,4 +14,6 @@ Four pages, each one shell plus shared scripts:
 - `lab.notice` in `settings.js`: the yellow demo bar. Keep it until a licensed clinician and secure booking are in place.
 - `art/finds/`: the 35 object photos. `art/game-street.webp`: a frame from the game.
 
+- `build.mjs`: run `node build.mjs` after changing `settings.js`. It copies the words into the HTML for search engines and AI tools, and writes `robots.txt` and `sitemap.xml`.
+
 Visitors who ask their device for less motion get a still page.
