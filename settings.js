@@ -17,7 +17,7 @@ window.SITE = {
     "doors": [
       { "title": "Peek", "text": "Today's hidden object", "url": "/peek/", "shows": "peek" },
       { "title": "Game", "text": "A neon street and a burning cathedral", "url": "/game/", "shows": "game" },
-      { "title": "Finds", "text": "35 objects worth keeping", "url": "/finds/", "shows": "finds" },
+      { "title": "Finds", "text": "70 objects worth keeping", "url": "/finds/", "shows": "finds" },
       { "title": "Lab", "text": "A pathology demo, up close", "url": "/lab/", "shows": "dna" }
     ]
   },
@@ -165,7 +165,49 @@ window.SITE = {
       { "title": "Pastel vinyl monster", "kind": "Play", "image": "/art/finds/vinyl-monster.webp", "like": "orchid-sweater band-figures white-tee" }
     ],
     "share": "Share my picks",
-    "shared": "Their picks"
+    "shared": "Their picks",
+    "shops": {
+      "line1": "Out in the world.",
+      "line2": "35 more to chase.",
+      "text": "Real objects from real shops. Each one is a plain link, and we earn nothing if you buy.",
+      "items": [
+        { "title": "Pocket Operator PO-20", "kind": "Play", "url": "https://store.moma.org/products/teenage-engineering-pocket-operator-synthesizer-po-20-arcade" },
+        { "title": "Cubebot Micro", "kind": "Play", "url": "https://store.moma.org/products/cubebot-micro-multi-toy" },
+        { "title": "Man Ray chess board", "kind": "Play", "url": "https://store.moma.org/products/man-ray-chess-board" },
+        { "title": "PrismArt desk object", "kind": "Play", "url": "https://store.moma.org/products/prismart-desktop-object-toy" },
+        { "title": "Andromeda Puzzle", "kind": "Play", "url": "https://craighill.co/products/andromeda-puzzle" },
+        { "title": "Wavelinks Puzzle", "kind": "Play", "url": "https://craighill.co/products/wavelinks-puzzle" },
+        { "title": "Venn Puzzle", "kind": "Play", "url": "https://craighill.co/products/venn-puzzle" },
+        { "title": "Kit-Cat Clock", "kind": "Desk", "url": "https://store.moma.org/products/kit-cat-clock-large" },
+        { "title": "Lexon Flip alarm clock", "kind": "Desk", "url": "https://store.moma.org/products/lexon-flip-rechargeable-alarm-clock-blue" },
+        { "title": "Flipping Out text clock", "kind": "Desk", "url": "https://store.moma.org/products/cloudnola-flipping-out-text-clock-red" },
+        { "title": "Dial-a-Date calendar", "kind": "Desk", "url": "https://store.moma.org/products/dial-a-date-perpetual-calendar" },
+        { "title": "Spectra Scissors", "kind": "Desk", "url": "https://craighill.co/products/spectra-scissors" },
+        { "title": "Desk Knife", "kind": "Desk", "url": "https://craighill.co/products/desk-knife" },
+        { "title": "Metrolog Ruler", "kind": "Desk", "url": "https://craighill.co/products/metrolog-ruler" },
+        { "title": "Kepler Pen", "kind": "Desk", "url": "https://craighill.co/products/kepler-pen" },
+        { "title": "OB-4 speaker and radio", "kind": "Home", "url": "https://store.moma.org/products/teenage-engineering-ob-4-portable-bluetooth-speaker-fm-radio-white" },
+        { "title": "Transparent glass speaker", "kind": "Home", "url": "https://store.moma.org/products/transparent-glass-speaker" },
+        { "title": "Michael Graves kettle", "kind": "Home", "url": "https://store.moma.org/products/alessi-michael-graves-9093-kettle-yellow" },
+        { "title": "Panthella 160 lamp", "kind": "Home", "url": "https://store.moma.org/products/panthella-160-portable-table-lamp-black" },
+        { "title": "Torchin paper lamp", "kind": "Home", "url": "https://store.moma.org/products/torchin-portable-paper-lamp-vertical" },
+        { "title": "Toyo tool box", "kind": "Home", "url": "https://store.moma.org/products/toyo-st-350-tool-box-gold" },
+        { "title": "Best Wine Key", "kind": "Home", "url": "https://craighill.co/products/best-wine-key" },
+        { "title": "Spindle Candle Holder", "kind": "Home", "url": "https://craighill.co/products/spindle-candle-holder" },
+        { "title": "Holo V2 camera", "kind": "Carry", "url": "https://store.moma.org/products/transparent-digital-v2-camera-transparent-purple" },
+        { "title": "Kodak Charmera", "kind": "Carry", "url": "https://store.moma.org/products/kodak-charmera-keychain-digital-camera-blind-box" },
+        { "title": "HAY Regn umbrella", "kind": "Carry", "url": "https://store.moma.org/products/hay-regn-umbrella-grey" },
+        { "title": "Temple Flashlight", "kind": "Carry", "url": "https://craighill.co/products/temple-flashlight" },
+        { "title": "Swingtop Lighter", "kind": "Carry", "url": "https://craighill.co/products/swingtop-lighter" },
+        { "title": "Rook Knife", "kind": "Carry", "url": "https://craighill.co/products/rook-knife" },
+        { "title": "Coachwhip Carabiner", "kind": "Carry", "url": "https://craighill.co/products/coachwhip-carabiner" },
+        { "title": "Ripple Opener", "kind": "Carry", "url": "https://craighill.co/products/ripple-opener" },
+        { "title": "Summit Card Case", "kind": "Carry", "url": "https://craighill.co/products/summit-card-case" },
+        { "title": "Casio metal ring watch", "kind": "Wear", "url": "https://store.moma.org/products/casio-metal-ring-watch-gold" },
+        { "title": "Pixelated Tetris watch", "kind": "Wear", "url": "https://store.moma.org/products/pixelated-tetris-watch" },
+        { "title": "Max Bill automatic watch", "kind": "Wear", "url": "https://store.moma.org/products/automatic-max-bill-watch-white-brown" }
+      ]
+    }
   },
   "colors": {
     "background": "#0a0b0c",
