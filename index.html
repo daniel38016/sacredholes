@@ -3,31 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sacred Holes Pathology</title>
-<meta name="description" content="A demo of an online general pathology consult service in Tennessee. No cases are accepted.">
-<meta property="og:title" content="Sacred Holes Pathology (demo)">
-<meta property="og:description" content="A demo of an online general pathology consult service in Tennessee. No cases are accepted.">
+<title>Sacred Holes</title>
+<meta name="description" content="A dark browser game, a pathology demo and a wall of good objects.">
+<meta property="og:title" content="Sacred Holes">
+<meta property="og:description" content="A dark browser game, a pathology demo and a wall of good objects.">
 <meta property="og:image" content="https://sacredholes.com/art/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a0b0c">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preload" href="merrow-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="menu.css">
-<link rel="stylesheet" href="front.css">
-<link rel="stylesheet" href="swarm.css">
+<script src="/enter.js"></script>
+<link rel="expect" href="#ready" blocking="render">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/merrow-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/menu.css">
+<link rel="stylesheet" href="/front.css">
+<link rel="stylesheet" href="/swarm.css">
 </head>
-<body>
-<p class="notice" role="note"></p>
+<body data-page="home">
 <header class="top">
-  <a class="brand" href="/" data-layer="drag"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#f3f4f2"/><path transform="translate(20.2 11) scale(3.1)" d="M7.4 1.2Q6.4 0 4 0Q.4 0 .4 2.6Q.4 4.7 4 5Q7.6 5.3 7.6 7.5Q7.6 10 3.8 10Q1 10 0 8.6" fill="none" stroke="#10151c" stroke-width="1.7" stroke-linecap="round"/><path d="M14 53H50" stroke="#ff7a4d" stroke-width="4" stroke-linecap="round"/></svg><span></span></a>
+  <a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#f3f4f2"/><path transform="translate(20.2 11) scale(3.1)" d="M7.4 1.2Q6.4 0 4 0Q.4 0 .4 2.6Q.4 4.7 4 5Q7.6 5.3 7.6 7.5Q7.6 10 3.8 10Q1 10 0 8.6" fill="none" stroke="#10151c" stroke-width="1.7" stroke-linecap="round"/><path d="M14 53H50" stroke="#ff7a4d" stroke-width="4" stroke-linecap="round"/></svg><span></span></a>
   <nav class="menu" aria-label="Main"></nav>
 </header>
 <main id="page"></main>
-<script src="settings.js"></script>
-<script src="menu.js"></script>
-<script src="page.js"></script>
-<script src="crest.js"></script>
-<script src="figures.js"></script>
-<script src="swarm.js"></script>
+<script src="/settings.js"></script>
+<script src="/liquid.js"></script>
+<script src="/menu.js"></script>
+<script src="/page.js"></script>
+<script src="/crest.js"></script>
+<script src="/figures.js"></script>
+<script src="/swarm.js"></script>
+<i id="ready" hidden></i>
 </body>
 </html>

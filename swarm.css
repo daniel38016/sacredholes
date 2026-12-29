@@ -3,20 +3,12 @@
 .sw-rest{opacity:0}
 #swarm{position:fixed;inset:0;z-index:4;pointer-events:none}
 #swarm canvas{position:absolute;inset:0;width:100%;height:100%}
-#swarm .tile{position:absolute;left:0;top:0;width:2rem;height:2rem;transform-origin:0 0}
 .sw-pill{position:fixed;z-index:4;left:50%;bottom:max(1.25rem,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:.5rem;padding:.45rem .5rem .45rem 1rem;border-radius:99px;background:#1c1e21;color:#f4f5f6;box-shadow:inset 0 0 0 1px #3a3d42;font:500 .8125rem/1.4 "Merrow Sans",system-ui,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums;transition:opacity .3s}
 .sw-pill.bye{opacity:0;pointer-events:none}
-.sw-pill .faces{display:flex;margin-right:.25rem}
-.sw-pill .faces i{width:1.15rem;height:1.15rem;margin-left:-.35rem;border-radius:50%;box-shadow:0 0 0 2px #1c1e21;font:700 .5625rem/1.15rem "Merrow Sans",system-ui,sans-serif;text-align:center;color:#101214}
-.sw-pill .faces i:first-child{margin-left:-.35rem}
 .sw-pill .bar{width:5rem;height:2px;margin:0 .4rem;background:#4a4e54;overflow:hidden}
 .sw-pill .bar i{display:block;height:100%;background:#1f8fff;transform-origin:0 0;transform:scaleX(0)}
 .sw-pill button{font:inherit;font-weight:700;color:inherit;min-width:2rem;min-height:2rem;padding:.2rem .75rem;border:0;border-radius:99px;background:#34373c;cursor:pointer}
 .sw-pill button:hover{background:#484c53}
-.sw-pill button.live{background:#1f8fff;color:#06121f}
-.sw-pill button.live:hover{background:#58acff}
 .sw-pill button:focus-visible{outline:3px solid var(--ink2,#ffcf7a);outline-offset:2px}
-.sw-pill .x{padding:0;font-size:1.05rem;line-height:1}
 .sw-pill [hidden]{display:none}
-@media(max-width:520px){.sw-pill .bar{display:none}.sw-pill{gap:.35rem;padding-left:.85rem}.sw-pill .faces i:nth-child(n+4){display:none}}
 @media print{.sw-wait,.sw-rest{opacity:1!important}#swarm,.sw-pill{display:none}}

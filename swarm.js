@@ -1,12 +1,11 @@
-// The swarm: cursors that rebuild the page as you scroll. It works on every element marked data-layer
+// The swarm: a few cursors that build the headlines on your first page of a visit. It works on every element marked data-layer
 // (see page.js). The page is complete without it, so ×, reduced motion or an error just leave a normal page.
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const BLUE = '#1f7bff', RED = '#ff2b2b';
   const COLORS = ['#22d3ff', '#3b82ff', '#a259ff', '#ff5fc4', '#ff4545', '#2fdc6e', '#ffd21f', '#ff8a1f'];
-  const LETTERS = ['B', 'R', 'M', 'G', 'L'];
-  const DISMISSED = 'swarm-dismissed:' + location.pathname;
+  const DISMISSED = 'swarm-done';
   const ARROW = new Path2D('M0 0L4.6 15.5L7.7 8.6L14.8 6.1Z');
   const PLUS = new Path2D('M-6.5 0H6.5M0-6.5V6.5');
   const BEAM = new Path2D('M-3.5-8Q0-8 0-5.5Q0-8 3.5-8M0-6V6M-3.5 8Q0 8 0 5.5Q0 8 3.5 8');
@@ -16,7 +15,6 @@
   const pick = list => list[Math.floor(Math.random() * list.length)];
   const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
   const ease = x => 1 - (1 - x) ** 3;
-  const near = (a, b, t) => a + (b - a) * t;
   const make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
   const recall = () => { try { return sessionStorage.getItem(DISMISSED); } catch { return null; } };
   const remember = on => { try { on ? sessionStorage.setItem(DISMISSED, '1') : sessionStorage.removeItem(DISMISSED); } catch {} };
@@ -28,8 +26,7 @@
     const canvas = make('canvas'), g = canvas.getContext('2d');
     const root = make('div', {id: 'swarm'}, canvas);
     root.setAttribute('aria-hidden', 'true');
-    let W = 0, H = 0, frame = 0, last = 0, clock = 0, spent = 0, scroll = scrollY, sweepAt = 0, leaving = false, complete = false, touring = false;
-    let speed = 1;
+    let W = 0, H = 0, frame = 0, last = 0, clock = 0, scroll = scrollY, sweepAt = 0, leaving = false, complete = false;
 
     // ---- layers ----
     const layers = [...document.querySelectorAll('[data-layer]')].map(el => ({
@@ -114,7 +111,7 @@
       crew.forEach((a, i) => { a.job = l; a.lead = !i; a.home = false; a.next = 0; a.shape = i ? pick(['arrow', 'arrow', 'plus']) : 'plus'; });
       l.crew = crew; l.state = 'fly'; l.t = 0;
       l.red = l.kind === 'drag' && !!l.el.closest('.menu');
-      const angle = rand(0, 6.28), far = rand(50, 120);
+      const angle = rand(0, 6.28), far = rand(30, 72);
       l.from = [Math.cos(angle) * far, Math.sin(angle) * far * .7];
       active.push(l);
       return true;
@@ -337,46 +334,18 @@
     };
 
     // ---- the pill ----
-    const status = make('span'), fill = make('i'), faces = make('span', {className: 'faces', hidden: true});
-    LETTERS.forEach((x, i) => { const f = make('i', {textContent: x}); f.style.background = COLORS[(i * 2 + 3) % COLORS.length]; faces.append(f); });
-    faces.setAttribute('aria-hidden', 'true');
-    const button = (words, onclick, className = '') => make('button', {type: 'button', textContent: words, onclick, className});
-    const tour = button('Tour', () => setTour(!touring));
-    tour.title = 'Scroll through the page while it is rebuilt';
-    const pace = button('1×', () => { speed = speed === 4 ? 1 : speed * 2; pace.textContent = speed + '×'; });
-    pace.setAttribute('aria-label', 'Speed');
-    const live = button('Go live', () => leave(), 'live'), again = button('Replay', () => start());
-    live.hidden = again.hidden = true;
-    const close = button('×', () => stop(true), 'x');
-    close.setAttribute('aria-label', 'Close and show the finished page');
-    const pill = make('div', {className: 'sw-pill'}, faces, status, make('span', {className: 'bar'}, fill), tour, pace, live, again, close);
-    pill.setAttribute('role', 'group'); pill.setAttribute('aria-label', 'Page rebuild');
-    const setTour = on => { touring = on; tourY = scrollY; tour.textContent = on ? 'Stop' : 'Tour'; };
-    let tourY = 0, wrote = '';
+    const status = make('span'), fill = make('i');
+    const close = make('button', {type: 'button', textContent: 'Skip', onclick: () => stop(true)});
+    const pill = make('div', {className: 'sw-pill'}, status, make('span', {className: 'bar'}, fill), close);
+    pill.setAttribute('role', 'group'); pill.setAttribute('aria-label', 'Page build');
+    let wrote = '';
     const report = () => {
-      const n = built(), out = agents.filter(a => !a.home).length;
-      let words;
-      if (complete) words = `Rebuilt by ${total} agents in ${spent.toFixed(1)}s`;
-      else if (clock < SCAN) words = 'Scanning page…';
-      else words = innerWidth < 520 ? `${n} / ${layers.length} layers` : `${out} agents | ${n} / ${layers.length} layers`;
+      const n = built(), words = complete ? 'Built' : `Building ${n} of ${layers.length}`;
       if (words !== wrote) status.textContent = wrote = words;
-      faces.hidden = complete || clock < SCAN;
       fill.style.transform = `scaleX(${n / layers.length})`;
-      tour.hidden = pace.hidden = complete; live.hidden = again.hidden = !complete;
     };
 
-    // ---- opening: blank page, one tile, cursors coming in ----
-    const SCAN = 1.25;
-    const brand = document.querySelector('.brand svg'), brandLayer = layers.find(l => l.el.contains(brand));
-    const tile = brand?.cloneNode(true);
-    if (tile) { tile.setAttribute('class', 'tile'); root.append(tile); }
-    const opening = () => {
-      if (!tile?.isConnected) return;
-      const r = brand.getBoundingClientRect(), k = ease(clamp((clock - SCAN) / .5, 0, 1));
-      const scale = near(1.5, r.width / tile.clientWidth || 1, k), half = tile.clientWidth * .75;
-      tile.style.transform = `translate(${near(W / 2 - half, r.left, k)}px,${near(H / 2 - half, r.top, k)}px) scale(${scale})`;
-      if (k === 1 && (!brandLayer || brandLayer.state === 'done')) tile.remove();
-    };
+    const SCAN = .15;
 
     // ---- main loop ----
     const resize = () => {
@@ -387,7 +356,7 @@
     const tick = now => {
       frame = requestAnimationFrame(tick);
       const real = Math.min(.05, (now - last) / 1000 || .016); last = now;
-      const dt = real * speed * clamp(+settings.speed || 1, .25, 4);
+      const dt = real * clamp(+settings.speed || 1, .25, 4);
       clock += dt;
 
       // Cursors belong to the page a little, so scrolling leaves them behind and they swarm back.
@@ -401,15 +370,8 @@
         const hurry = 1 + Math.min(1.5, waiting / 30);
         for (const l of active) work(l, dt * hurry);
         active = active.filter(l => l.state !== 'done');
-        if (active.length) spent += real;
-        if (!complete && built() === layers.length) { complete = true; setTour(false); }
+        if (!complete && built() === layers.length) { complete = true; leave(); }
       }
-      if (touring && !leaving) {
-        if (waiting + active.length < 9) tourY += 330 * dt;
-        scrollTo({top: tourY, behavior: 'instant'});
-        if (tourY > document.documentElement.scrollHeight - H + 40) setTour(false);
-      }
-
       const busy = active.length || waiting || clock < SCAN + .3;
       agents.forEach((a, i) => {
         if (leaving) { if (!a.exit) { a.exit = true; a.job = null; a.lead = false; [a.tx, a.ty] = outside(); } }
@@ -424,7 +386,6 @@
       });
 
       g.clearRect(0, 0, W, H);
-      opening();
       drawScene(dt);
       for (const l of active) drawLayer(l);
       for (let i = effects.length; i--;) if (!drawEffect(effects[i], dt)) effects.splice(i, 1);
@@ -432,14 +393,9 @@
       report();
     };
 
-    // Anyone who takes over the scroll, or tabs to something unbuilt, wins straight away.
-    const takeOver = e => { if (touring && !pill.contains(e.target)) setTour(false); };
-    const onKey = e => { if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) takeOver(e); };
+    // Tabbing to something unbuilt finishes it straight away.
     const onFocus = e => { const l = layers.find(x => x.el === e.target); if (l && l.state !== 'done') { settle(l); active = active.filter(x => x !== l); } };
-    const listen = way => {
-      window[way]('resize', resize); window[way]('wheel', takeOver, {passive: true}); window[way]('touchmove', takeOver, {passive: true});
-      window[way]('pointerdown', takeOver); window[way]('keydown', onKey); document[way]('focusin', onFocus);
-    };
+    const listen = way => { window[way]('resize', resize); document[way]('focusin', onFocus); };
     const end = () => { cancelAnimationFrame(frame); listen('removeEventListener'); for (const l of layers) if (l.state !== 'done') settle(l); root.remove(); pill.remove(); };
     const leave = () => { leaving = true; remember(true); pill.classList.add('bye'); run.timer = setTimeout(() => stop(true), 900); };
 
@@ -458,6 +414,6 @@
   // The edit panel redraws the page on every keystroke, so a redraw shows the finished page.
   window.swarm = {start, stop, refresh: () => stop(false)};
 
-  const editing = new URLSearchParams(location.search).has('edit') || window.PREVIEW;
-  if (window.SITE.swarm?.on && !editing && !recall()) begin();
+  const editing = new URLSearchParams(location.search).has('edit') ;
+  if (window.SITE.swarm?.on && !editing && !recall()) { begin(); remember(true); }
 })();
