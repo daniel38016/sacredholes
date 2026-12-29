@@ -1,6 +1,7 @@
 // The 3D crest in the hero: a glossy blue DNA double helix in orbit rings, with glowing orbs. Drawn by one WebGL2 shader.
 (() => {
   const canvas = document.getElementById('crest');
+  if (!canvas) return;
   const gl = canvas.getContext('webgl2', {alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'low-power'});
   if (!gl) return canvas.parentElement.remove();
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -82,7 +83,7 @@
   // Slow machines get a coarser crest instead of a slow page.
   let quality = 1, slow = 0, last = 0, clock = 0, visible = true, running = false;
   const draw = () => {
-    const size = Math.max(64, Math.round(canvas.clientWidth * 1.5 * quality));
+    const size = Math.max(64, Math.round(Math.min(canvas.clientWidth, canvas.clientHeight) * 1.5 * quality));
     if (canvas.width !== size) canvas.width = canvas.height = size;
     gl.viewport(0, 0, size, size);
     gl.uniform1f(time, clock + 5.6);

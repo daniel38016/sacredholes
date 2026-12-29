@@ -1,8 +1,10 @@
-/* The top menu, shared by every page. Its links are in settings.js. */
-.menu{position:relative;z-index:2;align-self:flex-end;display:flex;flex-wrap:wrap;gap:.15rem;padding:.3rem;border-radius:99px;font-size:1rem;line-height:1.5;color:var(--text,#fff6ea);background:color-mix(in srgb,var(--background,#0c1622) 78%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--text,#fff6ea) 30%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.menu a{position:relative;padding:.45rem 1.05rem;border-radius:99px;color:inherit;font-weight:600;text-decoration:none;transition:color .25s}
-.menu a.lit{color:var(--background,#0c1622)}
-.menu a:focus-visible{outline:3px solid var(--ink2,#ffcf7a);outline-offset:2px}
-/* the drop that flows to whichever link you point at */
-.menu i{position:absolute;left:0;top:0;border-radius:99px;background:var(--text,#fff6ea);transition:transform .45s cubic-bezier(.3,1.35,.5,1),width .45s cubic-bezier(.3,1.35,.5,1)}
-@media (prefers-reduced-motion:reduce){.menu i,.menu a{transition:none}}
+/* The tabs at the top of every page, and the filter on Finds. Links are in settings.js. */
+.menu,.tabs{position:relative;display:flex;gap:.1rem;padding:.3rem;border-radius:99px;font-size:1rem;line-height:1.5;background:color-mix(in srgb,var(--background) 82%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--text) 20%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.menu a,.tabs button{position:relative;flex:none;padding:.4rem 1.05rem;border-radius:99px;color:var(--text);font-weight:600;text-decoration:none;white-space:nowrap;transition:color .2s}
+.menu a.lit,.tabs button.lit{color:var(--background)}
+.menu a:focus-visible,.tabs button:focus-visible{outline:3px solid var(--ink2);outline-offset:2px}
+.menu i,.tabs i{position:absolute;left:0;top:0;border-radius:99px;background:var(--text)}
+.tabs{overflow-x:auto;scrollbar-width:none;min-width:0}
+.tabs i{background:var(--ink2)}
+.tabs small{font-size:.8125rem;opacity:.75;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.menu a{padding-inline:.95rem}.tabs button{padding-inline:.85rem}}

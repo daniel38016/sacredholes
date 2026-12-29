@@ -1,131 +1,129 @@
-// Puts settings.js on the front page and on page two (<body data-page="two">). data-layer marks each piece the swarm (swarm.js) places:
-// text is typed, drag is carried in, box and image grow from a grey placeholder, line is drawn.
+// Puts settings.js on the page: <body data-page="home|game|lab|finds">. data-layer marks the few pieces the cursors (swarm.js) build.
 (() => {
-  const page = document.getElementById('page'), brand = document.querySelector('.brand span'), notice = document.querySelector('.notice');
+  const main = document.getElementById('page'), notice = document.querySelector('.notice'), which = document.body.dataset.page;
   const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
   const layer = (kind, tag, props, ...kids) => { const e = el(tag, props, ...kids); e.dataset.layer = kind; return e; };
-  const text = (tag, className, words) => layer('text', tag, {className, textContent: words});
-  const line = () => layer('line', 'hr');
-  const two = n => String(n).padStart(2, '0');
-  const heading = (tag, s) => el(tag, {}, text('span', '', s.line1), ' ', text('span', '', s.line2));
-  const eyebrow = (n, words) => layer('drag', 'p', {className: 'eyebrow'}, el('b', {textContent: `[${two(n)}]`}), ' ' + words);
-  const measured = list => { for (const e of list) e.dataset.measure = ''; return list; };
-  const section = (id, fx, ...kids) => { const e = el('section', {id}, line(), ...kids); e.dataset.fx = fx; return e; };
-  const head = (n, s) => el('div', {className: 'head'}, el('div', {}, eyebrow(n, s.eyebrow), heading('h2', s)), text('p', 'body', s.text));
-  // A small animated drawing, see figures.js.
-  const figure = name => {
-    if (!name) return [];
-    const c = el('canvas');
-    c.dataset.figure = name;
-    c.setAttribute('aria-hidden', 'true');
-    return [layer('image', 'div', {className: 'figure'}, c)];
-  };
-  const picture = x => el('figure', {},
-    layer('image', 'img', {src: x.image, alt: x.alt || '', width: 1440, height: 960}),
-    ...(x.credit ? [el('figcaption', {}, layer('drag', 'a', {href: x.creditUrl, textContent: x.credit}))] : []));
-  const crest = el('canvas', {id: 'crest'});
-  crest.setAttribute('aria-hidden', 'true');
+  const body = words => el('p', {className: 'body', textContent: words});
+  const heading = (tag, s) => el(tag, {}, ...[s.line1, ' ', s.line2].map(x => x === ' ' ? x : tag === 'h1' ? layer('text', 'span', {textContent: x}) : el('span', {textContent: x})));
+  const liquid = (kind, ...kids) => { const e = el('span', {className: 'skin'}, ...kids); e.dataset.liquid = kind; return e; };
+  const pic = (src, alt = '', lazy) => el('img', {alt, decoding: 'async', ...(lazy ? {loading: 'lazy'} : {}), src});
+  const drawing = (name, id) => { const c = el('canvas'); if (id) c.id = id; else c.dataset.figure = name; c.setAttribute('aria-hidden', 'true'); return c; };
 
-  const column = (name, links) => el('div', {}, layer('drag', 'p', {className: 'label', textContent: name}),
-    ...links.map(l => layer('drag', 'a', {href: l.url, textContent: l.label})));
-  const foot = (s, f) => {
-    const replay = el('button', {type: 'button', textContent: 'Replay the rebuild', onclick: () => window.swarm?.start(),
-      hidden: matchMedia('(prefers-reduced-motion: reduce)').matches});
-    const footer = el('footer', {}, line(),
-      el('div', {className: 'foot'}, el('div', {}, text('p', 'body', f.text)), column('Site', s.menu), column('More', s.front.footer.links)),
-      el('div', {className: 'end'}, text('span', '', f.note), replay));
-    footer.dataset.fx = '';
-    return footer;
+  // A round way into another page.
+  const door = (d, s, small) => {
+    const found = s.finds.items, one = found[Math.floor(Math.random() * found.length)];
+    const inside = {game: () => pic(s.game.image), dna: () => small ? drawing('dna') : el('span', {className: 'crest'}, drawing('', 'crest')), finds: () => pic(one.image)}[d.shows];
+    const a = el('a', {className: `door ${d.shows}`, href: d.url},
+      liquid('circle', inside?.() || '', el('span', {className: 'words'}, el('strong', {textContent: d.title}), el('span', {textContent: d.text}))));
+    a.dataset.hole = '';
+    return a;
+  };
+  const next = s => {
+    const doors = s.home.doors, i = doors.findIndex(d => d.url === `/${which}/`), d = doors[(i + 1) % doors.length];
+    return el('section', {className: 'next'}, el('h2', {textContent: 'Fall further'}), door(d, s, true));
   };
 
-  const photo = x => layer('image', 'div', {className: 'photo'},
-    el('img', {src: x.image, alt: `${x.title}, ${x.maker}`, loading: 'lazy'}));
-  const good = (x, g) => {
-    const link = x.url && layer('drag', 'a', {className: 'go', href: x.url, target: '_blank', rel: (x.paid ? 'sponsored ' : '') + 'noopener noreferrer', textContent: g.link + ' ↗'});
-    if (link) link.setAttribute('aria-label', `${g.link}: ${x.title}, ${x.maker}`);
-    return el('li', {}, photo(x), text('h3', '', x.title), layer('drag', 'p', {className: 'maker', textContent: x.maker}),
-      el('p', {className: 'price'}, layer('drag', 'span', {textContent: x.price}), ...(x.paid && x.url ? [layer('drag', 'span', {className: 'paid', textContent: g.paid})] : [])),
-      ...(link ? [link] : []));
+  const pages = {
+    home: s => {
+      return [el('section', {className: 'home'}, el('div', {className: 'intro'}, heading('h1', s.home), body(s.home.text)),
+        el('div', {className: 'doors'}, ...s.home.doors.map(d => door(d, s))))];
+    },
+    game: s => {
+      const g = s.game, shot = el('div', {className: 'shot'}, liquid('tile', pic(g.image, g.alt)));
+      return [
+        el('section', {className: 'hero wide'}, el('div', {}, heading('h1', g), body(g.text), layer('box', 'button', {type: 'button', className: 'main play', textContent: g.play})), shot),
+        el('section', {className: 'pair', id: 'controls'}, el('div', {}, heading('h2', g.controls), body(g.controls.text)),
+          el('dl', {className: 'keys'}, ...g.controls.items.map(x => el('div', {}, el('dt', {}, el('kbd', {textContent: x.key})), el('dd', {textContent: x.does}))))),
+        el('section', {className: 'pair'}, heading('h2', g.status), body(g.status.text)),
+        next(s)];
+    },
+    lab: s => {
+      const l = s.lab;
+      return [
+        el('section', {className: 'hero'}, el('div', {}, heading('h1', l), body(l.text)), el('div', {className: 'crest'}, drawing('', 'crest'))),
+        el('section', {id: 'services'}, el('div', {className: 'pair'}, heading('h2', l.services), body(l.services.text)),
+          el('div', {className: 'columns'}, ...l.services.items.map(x => el('article', {}, el('div', {className: 'figure'}, drawing(x.figure)), el('h3', {textContent: x.title}), body(x.text))))),
+        el('section', {className: 'pair', id: 'process'}, el('div', {}, heading('h2', l.process), body(l.process.text)),
+          el('ol', {className: 'rows'}, ...l.process.items.map(x => el('li', {}, el('strong', {textContent: x.title}), el('span', {textContent: x.text}))))),
+        el('section', {className: 'pair'}, heading('h2', l.closed), body(l.closed.text)),
+        next(s)];
+    },
+    finds: s => [el('section', {className: 'intro finds-intro'}, heading('h1', s.finds), body(s.finds.text)), wall(s.finds), next(s)]
   };
-  const pageTwo = s => {
-    const {game, goods, source, footer} = s.page2, count = key => new Set(goods.items.map(x => x[key])).size;
-    const stats = [['Goods', goods.items.length], ['Makers', count('maker')], ['Kinds', count('kind')], ['Games', 1]];
-    const kinds = [...new Set(goods.items.map(x => x.kind))];
-    return [
-      el('section', {className: 'hero', id: 'top'},
-        el('div', {className: 'split'},
-          el('div', {}, layer('drag', 'p', {className: 'eyebrow dot', textContent: game.eyebrow}), heading('h1', game), text('p', 'body', game.text),
-            el('div', {className: 'buttons'}, layer('box', 'a', {href: game.playUrl, textContent: game.play, className: 'main play'}), layer('box', 'a', {href: game.url, textContent: game.link}))),
-          layer('image', 'img', {className: 'shot', src: game.image, alt: game.alt})),
-        el('dl', {className: 'stats'}, line(), ...stats.map(([label, n]) => el('div', {}, layer('drag', 'dt', {textContent: label}), layer('drag', 'dd', {textContent: two(n)}))))),
-      section('goods', 'margin ruler', head(1, goods), ...kinds.map(kind => el('section', {className: 'kind'}, line(),
-        layer('drag', 'h3', {className: 'label orange', textContent: kind}),
-        el('ul', {className: 'goods'}, ...goods.items.filter(x => x.kind === kind).map(x => good(x, goods)))))),
-      section('source', 'crop', el('div', {className: 'contact'},
-        el('div', {}, eyebrow(2, source.eyebrow), heading('h2', source), text('p', 'body', source.text)),
-        el('div', {}, layer('box', 'a', {className: 'book', href: source.buttonUrl, textContent: source.button}), layer('drag', 'a', {className: 'go', href: source.url, textContent: source.link})))),
-      foot(s, footer)];
+
+  // ---- the wall of finds: filter, shuffle and keep ----
+  const KEY = 'kept';
+  const wall = f => {
+    let kept = new Set(), open = f.all, order = f.items.map((_, i) => i);
+    try { kept = new Set(JSON.parse(localStorage.getItem(KEY)) || []); } catch {}
+    const count = name => name === f.all ? f.items.length : name === f.kept ? f.items.filter(x => kept.has(x.image)).length : f.items.filter(x => x.kind === name).length;
+    const mark = el('i'), list = el('ul', {className: 'wall'}), empty = el('p', {className: 'body empty', textContent: f.empty, hidden: true});
+    const tabs = [f.all, ...new Set(f.items.map(x => x.kind)), f.kept].map(name => {
+      const b = el('button', {type: 'button', onclick: () => { open = name; show(); }}, name + ' ', el('small'));
+      return {name, b};
+    });
+    const label = () => { for (const {name, b} of tabs) { b.lastChild.textContent = count(name); b.setAttribute('aria-pressed', name === open); b.classList.toggle('lit', name === open); } };
+    const tiles = f.items.map(x => {
+      const skin = liquid('tile', pic(x.image, '', true)), state = el('span', {className: 'state'});
+      const b = el('button', {type: 'button', onclick(e) {
+        const r = skin.getBoundingClientRect(), keyed = !e.clientX && !e.clientY;
+        skin.style.setProperty('--x', (keyed ? 50 : (e.clientX - r.x) / r.width * 100) + '%'); skin.style.setProperty('--y', (keyed ? 50 : (e.clientY - r.y) / r.height * 100) + '%');
+        kept.has(x.image) ? kept.delete(x.image) : kept.add(x.image);
+        try { localStorage.setItem(KEY, JSON.stringify([...kept])); } catch {}
+        paint(); label(); place();
+        if (open === f.kept) show();
+      }}, skin, el('span', {className: 'name'}, x.title, state));
+      const paint = () => { const on = kept.has(x.image); b.setAttribute('aria-pressed', on); state.textContent = on ? 'Kept' : ''; };
+      paint();
+      return el('li', {}, b);
+    });
+    const place = () => window.liquid.drop(mark, tabs.find(t => t.name === open).b);
+    const show = () => {
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const was = new Map([...list.children].map(t => [t, t.getBoundingClientRect()]));
+      const now = order.filter(i => open === f.all || (open === f.kept ? kept.has(f.items[i].image) : f.items[i].kind === open)).map(i => tiles[i]);
+      now.forEach((t, i) => t.classList.toggle('big', i % 9 === 0 && now.length > 4));
+      list.replaceChildren(...now);
+      empty.hidden = now.length > 0;
+      label(); place();
+      if (calm) return;
+      // Each tile glides from where it was, instead of the wall blinking.
+      now.forEach((t, i) => {
+        const a = was.get(t), b = t.getBoundingClientRect();
+        if (b.top > innerHeight + 200 || !was.size) return;
+        const from = a ? {transform: `translate(${a.x - b.x}px,${a.y - b.y}px) scale(${a.width / b.width})`, transformOrigin: '0 0'} : {transform: 'scale(.86)', opacity: 0};
+        t.animate([from, {transform: 'none', opacity: 1, transformOrigin: a ? '0 0' : '50% 50%'}], {duration: 620, delay: Math.min(i, 12) * 14, fill: 'backwards', easing: 'cubic-bezier(.22,1,.3,1)'});
+      });
+    };
+    const shuffle = el('button', {type: 'button', className: 'shuffle', textContent: f.shuffle, onclick() {
+      for (let i = order.length; --i > 0;) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+      show();
+    }});
+    const bar = el('div', {className: 'bar'}, el('div', {className: 'tabs', role: 'group', ariaLabel: 'Show'}, mark, ...tabs.map(t => t.b)), shuffle);
+    ready.push(show, () => document.fonts.ready.then(place)); addEventListener('resize', place);
+    const stick = () => document.body.classList.toggle('stuck', bar.getBoundingClientRect().top <= 82);
+    addEventListener('scroll', stick, {passive: true}); ready.push(stick);
+    return el('section', {className: 'collection'}, bar, list, empty);
   };
+  let ready = [];
 
-  const start = s => {
-    brand.textContent = s.name;
-    for (const k in s.colors) document.documentElement.style.setProperty('--' + k, s.colors[k]);
-    document.querySelector('meta[name=theme-color]').content = s.colors.background;
-  };
-  const front = s => {
-    const f = s.front;
-    document.title = s.name;
-    notice.textContent = f.notice;
-    notice.hidden = !f.notice;
-
-    const hero = el('section', {className: 'hero', id: 'top'},
-      el('div', {className: 'split'},
-        el('div', {},
-          layer('drag', 'p', {className: 'eyebrow dot', textContent: f.hero.eyebrow}), heading('h1', f.hero), text('p', 'body', f.hero.text),
-          el('div', {className: 'buttons'}, ...s.links.map(l => layer('box', 'a', {href: l.url, textContent: l.label, className: l.main ? 'main' : ''})))),
-        layer('image', 'div', {className: 'crest'}, crest)),
-      el('dl', {className: 'stats'}, line(), ...f.stats.map(x => el('div', {}, layer('drag', 'dt', {textContent: x.label}), layer('drag', 'dd', {textContent: x.value})))));
-
-    const services = section('services', '', head(1, f.services), el('div', {className: 'columns'},
-      ...f.services.items.map(x => el('article', {}, line(), ...figure(x.figure), text('h3', '', x.title), text('p', 'body', x.text)))));
-
-    const reviews = section('reviews', 'margin ruler', head(2, f.reviews), ...f.reviews.items.map((x, i) =>
-      el('article', {className: 'review'}, line(),
-        el('div', {},
-          el('p', {className: 'meta label'}, layer('drag', 'span', {textContent: `${x.kind} / ${two(i + 1)}`}), layer('drag', 'span', {className: 'dot', textContent: x.status})),
-          layer('drag', 'p', {className: 'label orange', textContent: x.label}),
-          text('h3', '', x.title), text('p', 'body', x.text),
-          el('ul', {className: 'tags'}, ...measured(x.tags.map(t => layer('drag', 'li', {textContent: t})))),
-          layer('drag', 'a', {className: 'go', href: x.url, textContent: x.link})),
-        picture(x))));
-
-    const process = section('process', 'margin', eyebrow(3, f.process.eyebrow), el('div', {className: 'process'},
-      el('div', {}, heading('h2', f.process), text('p', 'body', f.process.text)),
-      el('ol', {className: 'rows'}, ...f.process.items.map(x => el('li', {}, line(), text('span', '', x.title), text('span', '', x.text))))));
-
-    const contact = section('contact', 'crop', el('div', {className: 'contact'},
-      el('div', {}, eyebrow(4, f.contact.eyebrow), heading('h2', f.contact), text('p', 'body', f.contact.text)),
-      el('div', {}, f.contact.buttonUrl
-        ? layer('box', 'a', {className: 'book', href: f.contact.buttonUrl, textContent: f.contact.button})
-        : layer('box', 'p', {className: 'book', textContent: f.contact.button}),
-        layer('drag', 'a', {className: 'go', href: f.contact.url, textContent: f.contact.link}))));
-
-    return [hero, services, reviews, process, contact, foot(s, f.footer)];
-  };
+  const foot = s => el('footer', {}, el('span', {textContent: s.name}),
+    ...(matchMedia('(prefers-reduced-motion: reduce)').matches || !s.swarm?.on ? [] : [el('button', {type: 'button', textContent: 'Replay the build', onclick: () => window.swarm?.start()})]));
 
   window.render = () => {
     const s = window.SITE;
-    start(s);
-    page.replaceChildren(...(document.body.dataset.page === 'two' ? pageTwo(s) : front(s)));
+    ready = [];
+    for (const k in s.colors) document.documentElement.style.setProperty('--' + k, s.colors[k]);
+    document.querySelector('meta[name=theme-color]').content = s.colors.background;
+    document.querySelector('.brand span').textContent = s.name;
+    if (notice) notice.textContent = s.lab.notice;
+    main.replaceChildren(...pages[which](s), foot(s));
     renderMenu();
-    for (const a of document.querySelectorAll('.menu a')) a.dataset.layer = 'drag';
+    ready.forEach(f => f());
+    window.liquid.refresh();
     window.figures?.refresh();
     window.swarm?.refresh();
   };
-
-  if (new URLSearchParams(location.search).has('edit') || window.PREVIEW) {
-    if (window.PREVIEW) addEventListener('load', () => window.startEditor());
-    else document.head.append(el('script', {src: '/editor.js', onload: () => window.startEditor()}));
-  }
+  if (new URLSearchParams(location.search).has('edit')) document.head.append(el('script', {src: '/editor.js', onload: () => window.startEditor()}));
 })();
 render();
