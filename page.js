@@ -65,7 +65,18 @@
 
   // ---- Instagram's own embeds: the pictures stay on Instagram, with the shop's name on them ----
   const posts = o => el('section', {className: 'posts'}, el('div', {className: 'pair'}, heading('h2', o), body(o.text)),
-    el('div', {className: 'reel'}, ...o.items.map(x => el('iframe', {src: x.url.replace(/\/?$/, '/embed/'), title: `${x.title} on Instagram`, loading: 'lazy', referrerPolicy: 'strict-origin-when-cross-origin'}))));
+    el('div', {className: 'reel'}, ...o.items.map(x => el('iframe', {src: x.url.replace(/\/?$/, '/embed/'), title: `${x.title} on Instagram`, loading: 'lazy', scrolling: 'no', referrerPolicy: 'strict-origin-when-cross-origin'}))));
+
+  // Instagram tells the page how tall each post is; the row takes the tallest.
+  addEventListener('message', e => {
+    if (e.origin !== 'https://www.instagram.com') return;
+    let d = e.data; try { if (typeof d === 'string') d = JSON.parse(d); } catch { return; }
+    const row = [...document.querySelectorAll('.reel iframe')], one = row.find(f => f.contentWindow === e.source);
+    if (!one || d?.type !== 'MEASURE' || !(d.details?.height > 0)) return;
+    one.dataset.h = d.details.height;
+    const tall = Math.min(1100, Math.max(...row.map(f => +f.dataset.h || 0)));
+    row.forEach(f => { f.style.height = tall + 'px'; });
+  });
 
   // ---- plain links to things in real shops, grouped by kind ----
   const shops = o => el('section', {className: 'shops'}, el('div', {className: 'pair'}, heading('h2', o), body(o.text)),
