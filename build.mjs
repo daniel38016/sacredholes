@@ -13,7 +13,7 @@ const pages = {
   peek: ['peek/index.html', '/peek/', [head(1, s.peek), p(s.peek.text), p(s.peek.begin)]],
   game: ['game/index.html', '/game/', [head(1, g), p(g.text), `<img src="${esc(g.image)}" alt="${esc(g.alt)}">`, head(2, g.controls), p(g.controls.text), list(g.controls.items.map(x => `${esc(x.key)}: ${esc(x.does)}`)), head(2, g.status), p(g.status.text)]],
   lab: ['lab/index.html', '/lab/', [head(1, l), p(l.text), head(2, l.services), p(l.services.text), ...l.services.items.map(x => `<h3>${esc(x.title)}</h3>\n${p(x.text)}`), head(2, l.process), p(l.process.text), list(l.process.items.map(x => `${esc(x.title)}: ${esc(x.text)}`)), head(2, l.closed), p(l.closed.text)]],
-  finds: ['finds/index.html', '/finds/', [head(1, f), p(f.text), list(f.items.map(x => `${esc(x.title)} (${esc(x.kind)})`)), head(2, f.shops), p(f.shops.text), list(f.shops.items.map(x => `<a href="${esc(x.url)}">${esc(x.title)}</a>`))]]
+  finds: ['finds/index.html', '/finds/', [head(1, f), p(f.text), list(f.items.map(x => `${esc(x.title)} (${esc(x.kind)})`)), head(2, f.posts), p(f.posts.text), list(f.posts.items.map(x => `<a href="${esc(x.url)}">${esc(x.title)}</a>`)), head(2, f.shops), p(f.shops.text), list(f.shops.items.map(x => `<a href="${esc(x.url)}">${esc(x.title)}</a>`))]]
 };
 const swap = (html, find, put) => { if (!find.test(html)) throw Error('Not found: ' + find); return html.replace(find, () => put); };
 for (const [file, path, words] of Object.values(pages)) {

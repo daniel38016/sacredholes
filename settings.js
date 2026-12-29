@@ -166,6 +166,17 @@ window.SITE = {
     ],
     "share": "Share my picks",
     "shared": "Their picks",
+    "posts": {
+      "line1": "Seen in the wild.",
+      "line2": "Straight from the makers.",
+      "text": "These are the shops' own Instagram posts, shown by Instagram.",
+      "items": [
+        { "title": "Spindle Candle Holder", "url": "https://www.instagram.com/p/DePVBQzA8xq/" },
+        { "title": "Best Wine Key", "url": "https://www.instagram.com/p/Ddrg9KQBvd6/" },
+        { "title": "Spectra Scissors", "url": "https://www.instagram.com/p/DdHRagrB4OK/" },
+        { "title": "Table lamps", "url": "https://www.instagram.com/p/DhGOM7xh-MP/" }
+      ]
+    },
     "shops": {
       "line1": "Out in the world.",
       "line2": "35 more to chase.",

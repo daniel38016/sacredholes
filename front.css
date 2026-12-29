@@ -146,7 +146,9 @@ kbd{display:inline-block;padding:.35rem .8rem;border-radius:.6rem;background:col
 .shuffle{padding:.65rem 1.2rem;border-radius:99px;background:var(--text);color:var(--background);font-weight:700;transition:background .25s}
 .shuffle:hover{background:var(--ink2)}
 
-.shops .pair{align-items:end}
+.shops .pair,.posts .pair{align-items:end}
+.reel{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(18.5rem,1fr);gap:1.25rem;margin-top:clamp(2rem,4vw,3.5rem);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding-bottom:.75rem}
+.reel iframe{width:100%;height:37rem;border:0;border-radius:1.25rem;background:#fff;scroll-snap-align:start}
 .groups{columns:3 17rem;column-gap:3rem;margin-top:clamp(2rem,4vw,3.5rem)}
 .groups>div{break-inside:avoid;margin-bottom:2.25rem}
 .groups h3{color:var(--ink2);font-size:1.125rem;letter-spacing:-.01em;margin-bottom:.5rem}

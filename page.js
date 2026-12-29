@@ -60,8 +60,12 @@
         el('section', {className: 'pair'}, heading('h2', l.closed), body(l.closed.text)),
         next(s)];
     },
-    finds: s => [el('section', {className: 'intro finds-intro'}, heading('h1', s.finds), body(s.finds.text)), wall(s.finds), shops(s.finds.shops), next(s)]
+    finds: s => [el('section', {className: 'intro finds-intro'}, heading('h1', s.finds), body(s.finds.text)), wall(s.finds), posts(s.finds.posts), shops(s.finds.shops), next(s)]
   };
+
+  // ---- Instagram's own embeds: the pictures stay on Instagram, with the shop's name on them ----
+  const posts = o => el('section', {className: 'posts'}, el('div', {className: 'pair'}, heading('h2', o), body(o.text)),
+    el('div', {className: 'reel'}, ...o.items.map(x => el('iframe', {src: x.url.replace(/\/?$/, '/embed/'), title: `${x.title} on Instagram`, loading: 'lazy', referrerPolicy: 'strict-origin-when-cross-origin'}))));
 
   // ---- plain links to things in real shops, grouped by kind ----
   const shops = o => el('section', {className: 'shops'}, el('div', {className: 'pair'}, heading('h2', o), body(o.text)),
