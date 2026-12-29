@@ -80,7 +80,7 @@
       const data = new Float32Array((HOLES + 1) * 3); holes.slice(0, HOLES).forEach((h, i) => data.set([h.x, h.y, h.r], i * 3));
       if (state.zoom > .001) data.set([holes[0]?.x ?? .5, holes[0]?.y ?? .5, state.zoom * 2.4], HOLES * 3);
       if (gl) { gl.uniform1f(at.side, side); gl.uniform1f(at.t, calm() ? 0 : clock); gl.uniform3fv(at.hole, data); gl.uniform3fv(at.warm, warm); gl.drawArrays(gl.TRIANGLES, 0, 3); }
-      else { flat.globalCompositeOperation = 'source-over'; flat.fillStyle = '#0c0d0f'; flat.fillRect(0, 0, side, side); flat.globalCompositeOperation = 'destination-out'; for (let i = 0; i < data.length; i += 3) { flat.beginPath(); flat.arc(data[i] * side, data[i + 1] * side, data[i + 2] * side, 0, 7); flat.fill(); } }
+      else { flat.globalCompositeOperation = 'source-over'; const shine = flat.createLinearGradient(0, 0, side, side); shine.addColorStop(0, '#39424f'); shine.addColorStop(.45, '#171b21'); shine.addColorStop(1, '#3a2413'); flat.fillStyle = shine; flat.fillRect(0, 0, side, side); flat.globalCompositeOperation = 'destination-out'; for (let i = 0; i < data.length; i += 3) { flat.beginPath(); flat.arc(data[i] * side, data[i + 1] * side, data[i + 2] * side, 0, 7); flat.fill(); } }
       next();
     };
     const next = () => { if (!raf) raf = requestAnimationFrame(draw); };

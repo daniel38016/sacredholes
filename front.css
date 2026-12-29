@@ -165,8 +165,8 @@ footer button{text-decoration:underline;text-underline-offset:.3em}
   .doors .door:nth-child(n+3) .words span{display:none}
   .crest{max-width:19rem}
 }
+@media(max-width:700px){.brand span{display:none}}
 @media(max-width:560px){
-  .brand span{display:none}
   .doors{aspect-ratio:100/146}
   .doors .door:nth-child(1){width:80%;left:2%;top:0}
   .doors .door:nth-child(2){width:54%;left:46%;top:52.5%}

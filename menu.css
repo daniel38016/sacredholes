@@ -8,3 +8,4 @@
 .tabs i{background:var(--ink2)}
 .tabs small{font-size:.8125rem;opacity:.75;font-variant-numeric:tabular-nums}
 @media(max-width:560px){.menu a{padding-inline:.95rem}.tabs button{padding-inline:.85rem}}
+@media(max-width:385px){.menu a{padding-inline:.7rem}.top{gap:.6rem}}
