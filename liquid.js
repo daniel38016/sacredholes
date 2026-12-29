@@ -52,7 +52,7 @@
   // ---- the marker behind the open tab ----
   const drops = new Map();
   const drop = (mark, to, from) => {
-    if (!to) { mark.hidden = true; drops.delete(mark); return; }
+    if (!to?.offsetWidth) { mark.hidden = true; drops.delete(mark); return; }
     mark.hidden = false;
     const goal = {l: to.offsetLeft, r: to.offsetLeft + to.offsetWidth, y: to.offsetTop, h: to.offsetHeight};
     let d = drops.get(mark);

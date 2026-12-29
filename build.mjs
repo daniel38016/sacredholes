@@ -9,7 +9,8 @@ const p = t => `<p>${esc(t)}</p>`, head = (n, x) => `<h${n}>${esc(x.line1)} ${es
 const link = d => `<a href="${esc(d.url)}">${esc(d.title)}</a>: ${esc(d.text)}`;
 const g = s.game, l = s.lab, f = s.finds;
 const pages = {
-  home: ['index.html', '/', [head(1, s.home), p(s.home.text), list(s.home.doors.map(link))]],
+  home: ['index.html', '/', [head(1, s.home), p(s.home.text), `<p><a href="${esc(s.home.buttonUrl)}">${esc(s.home.button)}</a></p>`, list(s.home.doors.map(link))]],
+  peek: ['peek/index.html', '/peek/', [head(1, s.peek), p(s.peek.text), p(s.peek.begin)]],
   game: ['game/index.html', '/game/', [head(1, g), p(g.text), `<img src="${esc(g.image)}" alt="${esc(g.alt)}">`, head(2, g.controls), p(g.controls.text), list(g.controls.items.map(x => `${esc(x.key)}: ${esc(x.does)}`)), head(2, g.status), p(g.status.text)]],
   lab: ['lab/index.html', '/lab/', [head(1, l), p(l.text), head(2, l.services), p(l.services.text), ...l.services.items.map(x => `<h3>${esc(x.title)}</h3>\n${p(x.text)}`), head(2, l.process), p(l.process.text), list(l.process.items.map(x => `${esc(x.title)}: ${esc(x.text)}`)), head(2, l.closed), p(l.closed.text)]],
   finds: ['finds/index.html', '/finds/', [head(1, f), p(f.text), list(f.items.map(x => `${esc(x.title)} (${esc(x.kind)})`))]]
